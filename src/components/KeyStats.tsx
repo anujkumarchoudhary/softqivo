@@ -29,10 +29,10 @@ const stats = [
 
 const KeyStats = () => {
   return (
-    <section className="relative overflow-hidden bg-[#F8F9FC] py-20 md:py-28">
+    <section className="relative overflow-hidden bg-[#F5F5F5] py-12 md:py-14">
       <MaxWidth>
         {/* Section heading */}
-        <div className="mb-14 text-center md:mb-20">
+        {/* <div className="mb-14 text-center md:mb-20">
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-100 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-600">
             <span className="h-2 w-2 rounded-full bg-violet-500" />
             Our Impact
@@ -49,7 +49,7 @@ const KeyStats = () => {
             Delivering thoughtful digital experiences through technology,
             creativity, and a commitment to quality.
           </p>
-        </div>
+        </div> */}
 
         {/* Statistics */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -63,10 +63,10 @@ const KeyStats = () => {
                 duration: 0.6,
                 delay: index * 0.12,
               }}
-              className="group relative overflow-hidden rounded-2xl border border-gray-200/80 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-violet-200 hover:shadow-[0_20px_50px_rgba(79,70,229,0.08)] md:p-8"
+              // className="group relative overflow-hidden   transition-all duration-300 hover:-translate-y-2 hover:border-violet-200 hover:shadow-[0_20px_50px_rgba(79,70,229,0.08)] md:p-8"
             >
               {/* Decorative accent */}
-              <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-violet-100/60 blur-3xl transition-all duration-500 group-hover:bg-violet-200" />
+              {/* <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-violet-100/60 blur-3xl transition-all duration-500 group-hover:bg-violet-200" /> */}
 
               <div className="relative">
                 <div className="mb-8 flex items-center justify-between">
@@ -74,16 +74,16 @@ const KeyStats = () => {
                     0{index + 1}
                   </span>
 
-                  <span className="h-2 w-2 rounded-full bg-violet-500 transition-transform duration-300 group-hover:scale-150" />
+                  {/* <span className="h-2 w-2 rounded-full bg-violet-500 transition-transform duration-300 group-hover:scale-150" /> */}
                 </div>
 
-                <h3 className="mb-5 text-5xl font-bold tracking-tight text-[#111827] md:text-6xl">
-                  <span className="bg-gradient-to-r from-violet-600 to-blue-600 bg-clip-text text-transparent">
+                <h3 className="mb-5 text-5xl font-medium tracking-tight text-[#111827] md:text-6xl">
+                  <span className="text-dark">
                     {stat.value}
                   </span>
                 </h3>
 
-                <div className="mb-5 h-[2px] w-12 bg-gradient-to-r from-violet-500 to-blue-500 transition-all duration-500 group-hover:w-20" />
+                <div className="mb-5 h-[2px] w-12 bg-dark transition-all duration-500 group-hover:w-20" />
 
                 <h4 className="mb-2 text-lg font-semibold leading-snug text-[#172033]">
                   {stat.title}

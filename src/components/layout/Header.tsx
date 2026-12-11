@@ -3,13 +3,14 @@
 
 import React, { useEffect, useState } from "react";
 import MaxWidth from "./MaxWidth";
-import logo from "../../../public/gridiant_logo.png";
+import logo from "../../../public/softqivo.png";
 import Image from "next/image";
 import { footerMenuData, menuData } from "@/src/data/menu";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FiArrowUpRight, FiChevronRight, FiX } from "react-icons/fi";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import Button from "../common/Button";
 
 const Header = () => {
   const router = useRouter();
@@ -84,10 +85,10 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed  shadow-2xl inset-x-0 top-0 z-50 w-full
+      className={`fixed shadow-2xl inset-x-0 top-0 z-50 w-full
         transition-colors duration-500 ease-in-out bg-dark`}
     >
-      <MaxWidth className="py-2 flex justify-between lg:py-2.5">
+      <MaxWidth className="py-2 flex justify-between lg:py-1.5">
         <div
           onClick={() => router.push("/")}
           className="cursor-pointer my-auto flex gap-2"
@@ -99,7 +100,7 @@ const Header = () => {
             alt="SoftQivo logo"
             priority
             style={{
-              width: "clamp(160px, 18vw, 210px)",
+              width: "clamp(160px, 18vw, 225px)",
               height: "auto",
             }}
           />
@@ -128,10 +129,10 @@ const Header = () => {
             handleClick={() => setOpen(!open)}
             className="mx-auto lg:mx-0" handleClick2={undefined}/>           */}
           {/* <LuAlignRight size={40} className="my-auto" /> */}
-          <div className="flex my-auto flex-col items-end space-y-1.5 lg:space-y-2.25 cursor-pointer">
-            <div className=" w-8 lg:w-10 h-0.5 bg-white" />
-            <div className=" w-8 lg:w-10 h-0.5 bg-white" />
-            <div className=" w-8 lg:w-10 h-0.5 bg-white" />
+          <div className="flex my-auto flex-col items-end space-y-1.5 lg:space-y-2 cursor-pointer">
+            <div className=" w-8 lg:w-11 h-0.5 bg-white" />
+            <div className=" w-8 lg:w-11 h-0.5 bg-white" />
+            <div className=" w-8 lg:w-11 h-0.5 bg-white" />
           </div>
         </div>
       </MaxWidth>

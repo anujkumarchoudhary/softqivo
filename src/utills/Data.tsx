@@ -25,7 +25,7 @@ export const staticData = {
       headingParts: [
         {
           text: "Your Ideas, ",
-          color: "#FFFFFF",
+          color: "#000000",
           font: "playfair",
           style: "italic",
           weight: "400",
@@ -33,7 +33,7 @@ export const staticData = {
 
         {
           text: " Our Expertise in Web Development",
-          color: "#FFFFFF",
+          color: "#000000",
           weight: "600",
           // gradient:
           //   "linear-gradient(90deg, #A855F7 0%, #7C3AED 50%, #2563EB 100%)",

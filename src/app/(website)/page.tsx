@@ -25,6 +25,7 @@ const page = () => {
       <JsonLd data={homePageSchema} />
       <div>
         <Banner />
+        <KeyStats/>
         <section className="relative z-10 bg-white">
           <Services data={services} />
         </section>

@@ -32,7 +32,7 @@ const SaveAndCancel = ({
           gap-2
           rounded-md
           bg-gradient-to-r
-          from-[#A855F7]
+          from-[#2563EB]
           to-[#2563EB]
           px-5 lg:px-6 py-3
           text-[14px]
@@ -68,17 +68,16 @@ const SaveAndCancel = ({
         className="
           inline-flex items-center cursor-pointer justify-center
           rounded-md
-          border border-white/20
-          bg-white/[0.02]
+          border border-black/20
+          bg-black/[0.02]
           px-5 lg:px-6 py-3
           text-[14px]
           sm:text-[18px]
           font-medium
-          text-white
+          text-black
           transition-all
           duration-300
-          hover:border-white/40
-          hover:bg-white/[0.06]
+          hover:border-black/40
           hover:scale-[1.03]
         "
       >
