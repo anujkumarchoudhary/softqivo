@@ -14,14 +14,14 @@ const users = [
 const CustomerCommunity = () => {
   return (
     <div className="block">
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-3 md:gap-5">
 
         {/* Animated Avatars */}
-        <div className="flex -space-x-3">
+        <div className="flex -space-x-3.5 md:-space-x-4">
           {users.map((user, index) => (
             <div
               key={index}
-              className={`${user.color} relative flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white text-xs font-bold text-white shadow-md animate-float`}
+              className={`${user.color} relative flex h-9 w-9 lg:h-12 lg:w-12 items-center justify-center rounded-full border-[3px] border-white text-xs font-bold text-white shadow-md animate-float`}
               style={{
                 animationDelay: `${index * 0.25}s`,
               }}
@@ -36,15 +36,15 @@ const CustomerCommunity = () => {
           <div className="flex items-center gap-2">
             <span className="flex gap-1 font-bold text-yellow-600">
               {/* Growing Through Technology */}
-              <IoStarSharp size={25} />
-              <IoStarSharp size={25} />
-              <IoStarSharp size={25} />
-              <IoStarSharp size={25} />
-              <IoStarSharp size={25} />
+              <IoStarSharp className="text-[16px] md:text-[25px]" />
+              <IoStarSharp className="text-[16px] md:text-[25px]" />
+              <IoStarSharp className="text-[16px] md:text-[25px]" />
+              <IoStarSharp className="text-[16px] md:text-[25px]" />
+              <IoStarSharp className="text-[16px] md:text-[25px]" />
             </span>
           </div>
 
-          <p className="text-[16px] text-gray-500">
+          <p className="text-[14px] md:text-[16px] text-gray-500">
             Join 5,000+ satisfied customers 
           </p>
         </div>
