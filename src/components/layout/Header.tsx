@@ -88,7 +88,7 @@ const Header = () => {
       className={`fixed inset-x-0 top-0 z-50 w-full
         transition-colors duration-500 ease-in-out bg-[#121417]`}
     >
-      <MaxWidth className="py-2 flex justify-between lg:py-1.5">
+      <MaxWidth className="py-2 flex justify-between lg:py-1">
         <div
           onClick={() => router.push("/")}
           className="cursor-pointer my-auto flex gap-2"
@@ -100,7 +100,7 @@ const Header = () => {
             alt="SoftQivo logo"
             priority
             style={{
-              width: "clamp(160px, 18vw, 225px)",
+              width: "clamp(180px, 18vw, 245px)",
               height: "auto",
             }}
           />

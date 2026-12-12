@@ -203,7 +203,7 @@ const handleSubmit = async (
       onClick={handleClose}
     >
       <div
-        className="relative max-h-[90vh] w-full lg:w-[65%] rounded-3xl bg-white shadow-2xl"
+        className="relative max-h-[90vh] w-full lg:w-[65%] rounded-3xl bg-black shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close */}
@@ -217,14 +217,14 @@ const handleSubmit = async (
         </button>
 
        <div className=" lg:grid grid-cols-[50%_50%]">
-        <div className="hidden md:block relative aspect-16/12 mt-auto p-4">
-          <Image src={"/images/about/about_hero_banner.png"} fill alt="enquiry" />
+        <div className="hidden md:block relative aspect-16/11 mt-auto p-4">
+          <Image src={"/images/about/about_hero_banner.png"} fill alt="enquiry" className="object-cover rounded-bl-3xl" />
 
         </div>
-        <div className="py-8 px-16">
+        <div className="py-8 px-16 bg-[#F5F5F5] rounded-tl-3xl rounded-bl-3xl md:rounded-tl-none md:rounded-bl-none  rounded-tr-3xl rounded-br-3xl">
            {/* Heading */}
         <div className="mb-8 pr-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-purple-600">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#0069FF]">
             Get In Touch
           </span>
 
@@ -374,7 +374,7 @@ const handleSubmit = async (
                   type="checkbox"
                   checked={formData.agree}
                   onChange={handleChange}
-                  className="mt-1 h-4 w-4 cursor-pointer accent-purple-600"
+                  className="mt-1 h-4 w-4 cursor-pointer accent-[#0069FF]"
                 />
 
                 <label
@@ -398,7 +398,7 @@ const handleSubmit = async (
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-full lg:w-fit w-full cursor-pointer bg-black px-8 py-3 font-semibold text-white transition hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full w-full cursor-pointer bg-black px-8 py-3 font-semibold text-white transition hover:bg-[#0069FF] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSubmitting ? "Sending..." : "Send Enquiry"}
             </button>

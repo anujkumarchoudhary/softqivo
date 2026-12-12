@@ -103,11 +103,11 @@ const Feedback = () => {
               </div>
 
               {/* MESSAGE */}
-              <p className="flex-1  pb-8 font-normal leading-8 text-[#000000]">
+              <p className="flex-1  pb-4 font-normal leading-8 text-[#000000]">
                 <BiSolidQuoteAltLeft  className="mr-2  inline-block align-baseline text-[25px]" />
                 {item.message}
                 <br className=""/>
-                {item.message}
+                {/* {item.message} */}
                 
                 {/* <BiSolidQuoteAltRight className="ml-1 inline-block align-baseline text-[22px]" /> */}
               </p>

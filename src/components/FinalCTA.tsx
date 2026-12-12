@@ -203,6 +203,7 @@ import Icon from "@/src/utills/iconMap ";
 import { useState } from "react";
 import GetEnquiryForm from "./form/GetEnquiryForm";
 import SaveAndCancel from "./common/SaveAndCancel";
+import Image from "next/image";
 
 interface FinalCTAData {
   label: string;
@@ -219,14 +220,14 @@ interface FinalCTAProps {
 export default function FinalCTA() {
   const [open, setOpen] = useState(false);
   return (
-    <section className="bg-[#FFFFFF] px-[5%] py-10 rounded-[20px] lg:py-16">
+    <section className="bg-[#FFFFFF] md:px-[5%] py-10 rounded-[20px] lg:py-16">
       <>
         <motion.div
           initial={{ opacity: 0, scaleX: 0.96 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden bg-[#121417] w-[80%] mx-auto p-15 rounded-[20px]" 
+          className="relative overflow-hidden bg-[#F5F5F5] pt-10 md:pt-0 w-[90%] md:w-[80%] mx-auto  rounded-[20px]"
         >
           {/* subtle glow */}
           <div className="pointer-events-none absolute -left-20 top-1/2 h-32 w-56 -translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
@@ -234,22 +235,28 @@ export default function FinalCTA() {
           <div className="pointer-events-none absolute -right-20 top-1/2 h-32 w-56 -translate-y-1/2 rounded-full bg-cyan-300/10 blur-3xl" />
 
           {/* Content */}
-          <div className="relative w-full   mx-auto z-10 lg:flex  items-center justify-between gap-6">
+          <div className="relative w-full  mx-auto z-10 lg:flex  items-center justify-between gap-6">
             {/* Left */}
-            <div className="space-y-5 ">
-              <h2 className="text-center lg:text-left font-semibold uppercase leading-none tracking-[-0.02em] text-white text-2xl lg:text-[35px]">
+            <div className="space-y-5  md:pl-15">
+              <h2 className="text-center lg:text-left font-semibold uppercase leading-none tracking-[-0.02em] text-black text-2xl lg:text-[35px]">
                 HAVE A PROJECT IN MIND?
               </h2>
 
-              <p className="mt-1.5 text-[18px] lg:font-semibold  text-center lg:text-left text-white/70">
+              <p className="mt-1.5 text-[18px] lg:font-semibold  text-center lg:text-left text-black/70">
                 "Let's build something amazing together.
               </p>
               {/* Button */}
-              <SaveAndCancel
+              <div className="flex justify-center md:justify-start"><SaveAndCancel
                 saveText="Let's Talk"
                 handleClick={() => setOpen(!open)}
                 className="mx-auto lg:mx-0"
-              />
+              /></div>
+            </div>
+            <div className="relative aspect-16/18 md:aspect-16/10 w-full md:w-[50%]">
+              {/* Right */}
+              <Image src={"/images/final_CTA2.png"} fill alt="Final CTA" className="object-cover hidden md:block" />
+              <Image src={"/images/final_CTA4.png"} fill alt="Final CTA" className="object-cover md:hidden block" />
+
             </div>
 
 

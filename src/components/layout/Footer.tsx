@@ -55,11 +55,11 @@ const Footer = () => {
           <div>
             <Image
               src="/softqivo.png"
-              width={225}
+              width={245}
               height={50}
               alt="logo"
               style={{
-                width: "clamp(160px, 18vw, 210px)",
+                width: "clamp(180px, 18vw, 245px)",
                 height: "auto",
               }}
             />

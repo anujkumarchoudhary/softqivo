@@ -93,24 +93,34 @@ export default function CaseStudies({ data }: any) {
 
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // 2 cards per slide
+  // 2 cards per slide on desktop, 1 on mobile
   const cardsPerSlide = isDesktop ? 2 : 1;
 
-  const totalSlides = Math.ceil(data.length / cardsPerSlide);
+  // Calculate total slides
+  const totalSlides = Math.ceil(caseStudies.length / cardsPerSlide);
 
-  const startIndex = currentSlide * cardsPerSlide;
+  // Prevent invalid slide index when screen size changes
+  const activeSlide = Math.min(currentSlide, totalSlides - 1);
+
+  const startIndex = activeSlide * cardsPerSlide;
 
   const visibleProjects = caseStudies.slice(
     startIndex,
-    startIndex + cardsPerSlide,
+    startIndex + cardsPerSlide
   );
 
+  // Disable navigation at boundaries
+  const isPrevDisabled = activeSlide === 0;
+  const isNextDisabled = activeSlide === totalSlides - 1;
+
+  // Next
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
+    setCurrentSlide((prev) => Math.min(prev + 1, totalSlides - 1));
   };
 
+  // Previous
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
+    setCurrentSlide((prev) => Math.max(prev - 1, 0));
   };
 
   return (
@@ -156,8 +166,13 @@ export default function CaseStudies({ data }: any) {
               <button
                 type="button"
                 onClick={prevSlide}
+                disabled={isPrevDisabled}
                 aria-label="Previous case studies"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 hover:border-purple-500 hover:bg-purple-500/10"
+                className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300
+    ${isPrevDisabled
+                    ? "cursor-not-allowed border-white/5 text-white/20"
+                    : "border-white/15 text-white hover:border-purple-500 hover:bg-purple-500/10"
+                  }`}
               >
                 <ArrowLeft size={17} />
               </button>
@@ -166,8 +181,13 @@ export default function CaseStudies({ data }: any) {
               <button
                 type="button"
                 onClick={nextSlide}
+                disabled={isNextDisabled}
                 aria-label="Next case studies"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-purple-500/60 text-white transition-all duration-300 hover:bg-purple-500/10"
+                className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300
+    ${isNextDisabled
+                    ? "cursor-not-allowed border-white/5 text-white/20"
+                    : "border-purple-500/60 text-white hover:bg-purple-500/10"
+                  }`}
               >
                 <ArrowRight size={17} />
               </button>
@@ -187,80 +207,82 @@ export default function CaseStudies({ data }: any) {
         </div>
 
         {/* Slider */}
-        <div className="relative overflow-hidden">
+        <div className="overflow-hidden -mx-2">
           <div
-            key={currentSlide}
-            className="grid grid-cols-1 gap-4 lg:grid-cols-2 animate-[fadeIn_500ms_ease]"
+            className="flex transition-transform duration-700 ease-in-out will-change-transform"
+            style={{
+              transform: `translateX(-${activeSlide * 100}%)`,
+            }}
           >
-            {visibleProjects.map((project) => (
-              <article
+            {caseStudies.map((project) => (
+              <div
                 key={project.number}
-                className="group relative overflow-hidden rounded-xl border border-white/[0.12] bg-[#121417] transition-all duration-500 hover:border-purple-500/30"
+                className="w-full shrink-0 px-2 lg:w-1/2"
               >
-                <div className="grid min-h-[330px] grid-cols-1 md:grid-cols-[42%_58%]">
-                  {/* Content */}
-                  <div className="relative flex flex-col justify-between p-6 sm:p-7 lg:p-6 xl:p-7">
-                    <div>
-                      {/* Number */}
-                      <div className="mb-8 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-[11px] text-white/60">
-                        {project.number}
+                <article className="group relative overflow-hidden rounded-xl border border-white/[0.12] bg-[#121417] transition-all duration-500 hover:border-purple-500/30">
+
+                  <div className="grid min-h-[330px] grid-cols-1 md:grid-cols-[42%_58%]">
+
+                    {/* Content */}
+                    <div className="relative flex flex-col justify-between p-6 sm:p-7 lg:p-6 xl:p-7">
+
+                      <div>
+                        <div className="mb-8 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-[11px] text-white/60">
+                          {project.number}
+                        </div>
+
+                        <h3 className="mb-2 text-xl font-medium tracking-[-0.02em] text-white sm:text-2xl">
+                          {project.title}
+                        </h3>
+
+                        <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.08em] text-white/45">
+                          {project.category}
+                          <span className="mx-2 text-white/20">•</span>
+                          {project.type}
+                        </p>
+
+                        <p className="max-w-[260px] text-sm leading-6 text-white/45">
+                          {project.description}
+                        </p>
                       </div>
 
-                      {/* Title */}
-                      <h3 className="mb-2 text-xl font-medium tracking-[-0.02em] text-white sm:text-2xl">
-                        {project.title}
-                      </h3>
-
-                      {/* Meta */}
-                      <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.08em] text-white/45">
-                        {project.category}
-
-                        <span className="mx-2 text-white/20">•</span>
-
-                        {project.type}
-                      </p>
-
-                      {/* Description */}
-                      <p className="max-w-[260px] text-sm leading-6 text-white/45">
-                        {project.description}
-                      </p>
+                      {/* CTA */}
+                      <Link
+                        href={project.href}
+                        className="group/link mt-8 flex w-fit items-center gap-2 text-xs font-medium text-white transition-colors hover:text-purple-400"
+                      >
+                        View Case Study
+                        <ArrowRight
+                          size={15}
+                          className="transition-transform duration-300 group-hover/link:translate-x-1"
+                        />
+                      </Link>
                     </div>
 
-                    {/* CTA */}
-                    <Link
-                      href={project.href}
-                      className="group/link mt-8 flex w-fit items-center gap-2 text-xs font-medium text-white transition-colors hover:text-purple-400"
-                    >
-                      View Case Study
-                      <ArrowRight
-                        size={15}
-                        className="transition-transform duration-300 group-hover/link:translate-x-1"
-                      />
-                    </Link>
-                  </div>
+                    {/* Image */}
+                    <div className="relative min-h-[230px] overflow-hidden border-t border-white/[0.08] md:min-h-full md:border-l md:border-t-0">
 
-                  {/* Image */}
-                  <div className="relative min-h-[230px] overflow-hidden border-t border-white/[0.08] md:min-h-full md:border-l md:border-t-0">
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent" />
 
-                    <div className="absolute inset-5 overflow-hidden rounded-lg border border-white/[0.08] bg-[#0d0d11] shadow-2xl transition-transform duration-700 group-hover:scale-[1.025]">
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        priority={currentSlide === 0}
-                        className="object-cover object-left-top"
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                      />
-                    </div>
+                      <div className="absolute inset-5 overflow-hidden rounded-lg border border-white/[0.08] bg-[#0d0d11] shadow-2xl transition-transform duration-700 group-hover:scale-[1.025]">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          className="object-cover object-left-top"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                      </div>
 
-                    {/* Hover icon */}
-                    <div className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/50 text-white/70 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
-                      <MoveUpRight size={14} />
+                      {/* Hover icon */}
+                      <div className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/50 text-white/70 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
+                        <MoveUpRight size={14} />
+                      </div>
+
                     </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </div>
             ))}
           </div>
         </div>
@@ -273,11 +295,10 @@ export default function CaseStudies({ data }: any) {
               type="button"
               aria-label={`Go to slide ${index + 1}`}
               onClick={() => setCurrentSlide(index)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                currentSlide === index
-                  ? "w-5 bg-purple-500"
-                  : "w-1.5 bg-white/30 hover:bg-white/60"
-              }`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${currentSlide === index
+                ? "w-5 bg-purple-500"
+                : "w-1.5 bg-white/30 hover:bg-white/60"
+                }`}
             />
           ))}
         </div>
