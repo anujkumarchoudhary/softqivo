@@ -25,37 +25,17 @@ const page = () => {
       <JsonLd data={homePageSchema} />
       <div>
         <Banner />
-        <KeyStats/>
-        <section className="relative z-10 bg-white">
+        {/* <KeyStats/> */}
           <Services data={services} />
-        </section>
-
-        <section className="relative z-10 bg-white">
           <CaseStudies data={caseStudies} />
-        </section>
-
-        <section className="relative z-10 bg-white">
           <About />
-        </section>
-
-        <section className="relative z-10 bg-white">
           <ProcessSection3 />
-        </section>
-
-        <section className="relative z-10 bg-white">
           <TeamSection data={team}/>
-       </section>
-
-        <section className="relative z-10 bg-white">
           <TechnologySection data={technologes} />
-        </section>
-
-        <section className="relative z-10 bg-white">
           <Feedback />
           <Blog data={blogs} />
           <FAQ />
-          {/* <FinalCTA /> */}
-        </section>
+          <FinalCTA />
       </div>
     </>
   );

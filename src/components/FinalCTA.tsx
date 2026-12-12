@@ -202,6 +202,7 @@ import MaxWidth from "./layout/MaxWidth";
 import Icon from "@/src/utills/iconMap ";
 import { useState } from "react";
 import GetEnquiryForm from "./form/GetEnquiryForm";
+import SaveAndCancel from "./common/SaveAndCancel";
 
 interface FinalCTAData {
   label: string;
@@ -218,14 +219,14 @@ interface FinalCTAProps {
 export default function FinalCTA() {
   const [open, setOpen] = useState(false);
   return (
-    <section className="bg-[#FFFFFF] px-[5%] py-10 mt-12 rounded-[20px] lg:py-16">
+    <section className="bg-[#FFFFFF] px-[5%] py-10 rounded-[20px] lg:py-16">
       <>
         <motion.div
           initial={{ opacity: 0, scaleX: 0.96 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden "
+          className="relative overflow-hidden bg-[#121417] w-[80%] mx-auto p-15 rounded-[20px]" 
         >
           {/* subtle glow */}
           <div className="pointer-events-none absolute -left-20 top-1/2 h-32 w-56 -translate-y-1/2 rounded-full bg-white/10 blur-3xl" />
@@ -236,27 +237,22 @@ export default function FinalCTA() {
           <div className="relative w-full   mx-auto z-10 lg:flex  items-center justify-between gap-6">
             {/* Left */}
             <div className="space-y-5 ">
-              <h2 className="text-center lg:text-left font-semibold uppercase leading-none tracking-[-0.02em] text-black text-2xl lg:text-[35px]">
+              <h2 className="text-center lg:text-left font-semibold uppercase leading-none tracking-[-0.02em] text-white text-2xl lg:text-[35px]">
                 HAVE A PROJECT IN MIND?
               </h2>
 
-              <p className="mt-1.5 text-[18px] lg:font-semibold  text-center lg:text-left text-black/70">
+              <p className="mt-1.5 text-[18px] lg:font-semibold  text-center lg:text-left text-white/70">
                 "Let's build something amazing together.
               </p>
+              {/* Button */}
+              <SaveAndCancel
+                saveText="Let's Talk"
+                handleClick={() => setOpen(!open)}
+                className="mx-auto lg:mx-0"
+              />
             </div>
 
-            {/* Button */}
-            <button
-              onClick={() => setOpen(true)}
-              className="group cursor-pointer flex text-center rounded-lg shrink-0 mt-10 lg:mt-0 items-center gap-2 mx-auto lg:mx-0 w-fit bg-black px-5 py-3 text-[18px] font-semibold text-white transition-all duration-300 hover:bg-[#000000] hover:text-white sm:px-7 sm:py-3.5"
-            >
-              Let's Talk
-              <Icon
-                name="arrow"
-                size={14}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </button>
+
           </div>
         </motion.div>
       </>

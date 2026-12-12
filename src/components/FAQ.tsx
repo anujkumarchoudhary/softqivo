@@ -57,7 +57,7 @@ const FAQ = () => {
   console.log(activeIndex, "activeIndex113")
   return (
     <section className="bg-off-white py-12 lg:py-16">
-      <MaxWidth className="grid grid-cols-1 lg:grid-cols-[30%_60%] justify-between">
+      <MaxWidth className="grid grid-cols-1 lg:grid-cols-[35%_58%] justify-between">
         {/* Sticky Section Heading */}
         <div className="relative">
           <div className="lg:sticky lg:top-28">
@@ -119,7 +119,7 @@ const FAQ = () => {
                 rounded-full border
                 transition-all duration-300
                 ${isOpen
-                          ? "rotate-45 border-primary-bg bg-dark text-light"
+                          ? "rotate-45 border-primary-bg bg-[#121417] text-light"
                           : "border-black/10 bg-transparent text-dark group-hover:border-primary-bg group-hover:bg-primary-bg group-hover:text-dark"
                         }
               `}
@@ -139,7 +139,7 @@ const FAQ = () => {
             `}
                   >
                     <div className="overflow-hidden">
-                      <p className={`w-full md:max-w-3xl px-5 pb-6 pr-12 leading-8  md:px-6 text-black/80`}>
+                      <p className={`w-full text-[16px] md:max-w-3xl px-5 pb-6 pr-12 leading-7  md:px-6 text-black/80`}>
                         {faq.answer}
                       </p>
                     </div>

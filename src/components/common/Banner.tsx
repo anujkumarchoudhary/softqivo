@@ -23,6 +23,7 @@ import { useState } from "react";
 import GetEnquiryForm from "../form/GetEnquiryForm";
 import bgImage from '../../../public/images/home/banner_001.jpg'
 import { Sparkles } from "lucide-react";
+import CustomerCommunity from "../ui/CustomerCommunity";
 
 const partners = [
   {
@@ -178,11 +179,11 @@ const Banner = () => {
               />
             </div>
 
-            <div className=" hidden lg:block mt-10 lg:mt-20 space-y-4 lg:space-y-3">
+            <div className="block mt-10 lg:mt-15 space-y-4">
               <h3 className="text-dark font-semibold text-[clamp(14px,2vw,20px)] uppercase">
                 Trusted By Business Workplace
               </h3>
-              <div className="flex gap-4 lg:gap-4 ">
+              {/* <div className="flex gap-4 lg:gap-4 ">
                 {partners.map((partner, index) => (
                   <div key={index} className="flex items-center justify-center">
                     <Image
@@ -193,7 +194,8 @@ const Banner = () => {
                     />
                   </div>
                 ))}
-              </div>
+              </div> */}
+              <CustomerCommunity/>
             </div>
           </div>
           <div className="relative h-full w-full aspect-square"> 

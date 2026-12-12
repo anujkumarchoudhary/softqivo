@@ -9,9 +9,9 @@ import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
 
 const Footer = () => {
   return (
-    <footer className="relative overflow-hidden bg-dark">
+    <footer className="relative overflow-hidden bg-[#121417]">
       {/* Purple localized glow + grid */}
-      <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[520px] opacity-70">
+      {/* <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[520px] opacity-70">
         <div className="absolute inset-0 rounded-full bg-purple-600/[0.12] blur-[120px]" />
 
         <div
@@ -28,10 +28,10 @@ const Footer = () => {
               "radial-gradient(ellipse at center, black 0%, transparent 72%)",
           }}
         />
-      </div>
+      </div> */}
 
       {/* Blue localized glow + grid */}
-      <div className="pointer-events-none absolute -bottom-28 -right-24 h-[420px] w-[520px] opacity-70">
+      {/* <div className="pointer-events-none absolute -bottom-28 -right-24 h-[420px] w-[520px] opacity-70">
         <div className="absolute inset-0 rounded-full bg-blue-600/[0.12] blur-[120px]" />
 
         <div
@@ -48,14 +48,13 @@ const Footer = () => {
               "radial-gradient(ellipse at center, black 0%, transparent 72%)",
           }}
         />
-      </div>
+      </div> */}
       <MaxWidth >
-        <FinalCTA />
-        <div className="grid grid-cols-1 gap-10 py-10 md:py-12 lg:grid-cols-[35%_65%] justify-between lg:gap-4 lg:py-20">
+        <div className="grid grid-cols-1 gap-10 py-10 md:py-12 lg:grid-cols-[25%_65%] justify-between lg:gap-4 lg:py-20">
           {/* Brand */}
           <div>
             <Image
-              src="/gridiant_logo.png"
+              src="/softqivo.png"
               width={225}
               height={50}
               alt="logo"
@@ -65,41 +64,42 @@ const Footer = () => {
               }}
             />
 
-            <p className="mt-5 leading-8 text-white/70">
+            <p className="mt-5 text-[16px] leading-7 text-white/70">
               We build scalable digital solutions, modern web applications, and
               custom software.
             </p>
             {/* Social Icons */}
             <div className="mt-7 flex items-center gap-3">
-              <a
+              <div className="group"><a
                 href="https://www.linkedin.com/company/softqivo"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="FaLinkedinIn"
-                className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition hover:border-white hover:bg-white hover:text-black"
+                className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaLinkedinIn" size={25} className="text-light hover:text-dark" />
-              </a>
+                <Icon name="FaLinkedinIn" size={25} className="text-light group-hover:text-dark" />
+              </a></div>
 
-              <a
+              <div className="group"><a
                 href="https://www.instagram.com/softqivo"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="FaInstagram"
-                className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition hover:border-white hover:bg-white hover:text-black"
+                className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaInstagram" size={25} className="text-light hover:text-dark" />
-              </a>
+                <Icon name="FaInstagram" size={25} className="text-light group-hover:text-dark" />
+              </a></div>
 
-              <a
+              <div className="group"><a
                 href="https://x.com/softqivo"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="SoftQivo on X"
-                className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition hover:border-white hover:bg-white hover:text-black"
+                className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaTwitter" size={25} className="text-light hover:text-dark" />
+                <Icon name="FaTwitter" size={25} className="text-light group-hover:text-dark" />
               </a>
+              </div>
             </div>
           </div>
 
@@ -115,7 +115,7 @@ const Footer = () => {
                   <li key={idx}>
                     <a
                       href={`${menu.link}`}
-                      className="group flex items-center gap-2 text-[18px] text-white/70 transition hover:text-white"
+                      className="group flex items-center gap-2 text-[16px] text-white/70 transition hover:text-white"
                     >
                       {/* <Icon
                         name="chevronRight"
@@ -142,7 +142,7 @@ const Footer = () => {
                   <li key={idx}>
                     <a
                       href={`${menu.link}`}
-                      className="group flex items-center gap-2 text-[18px] text-white/70 transition hover:text-white"
+                      className="group flex items-center gap-2 text-[16px] font-normal text-white/70 transition hover:text-white"
                     >
                       {/* <Icon
                         name="chevronRight"
@@ -151,7 +151,7 @@ const Footer = () => {
                       /> */}
                       <MdOutlineKeyboardDoubleArrowRight />
 
-                      <span>{menu.title}</span>
+                      <span className="font-normal">{menu.title}</span>
                     </a>
                   </li>
                 ))}
@@ -163,7 +163,7 @@ const Footer = () => {
               <h3 className="mb-5 text-[22px] uppercase text-white font-medium">
                 Stay in the Loop
               </h3>
-              <p className="text-white/80">Subscribe for market insights, latest trends, and valuable strategies.</p>
+              <p className="text-[16px] text-white/80">Subscribe for market insights, latest trends, and valuable strategies.</p>
 
 
             </div>
@@ -185,7 +185,7 @@ const Footer = () => {
 
               <a
                 href="tel:+919953176985"
-                className="text-[18px] text-white/65 transition hover:text-white"
+                className="text-[16px] text-white/65 transition hover:text-white"
               >
                 +91 99531 76985
               </a>
@@ -202,7 +202,7 @@ const Footer = () => {
 
               <a
                 href="mailto:softqivo@gmail.com"
-                className="text-[18px] text-white/65 transition hover:text-white"
+                className="text-[16px] text-white/65 transition hover:text-white"
               >
                 softqivo@gmail.com
               </a>
@@ -222,7 +222,7 @@ const Footer = () => {
                 Head Office
               </p>
 
-              <p className="text-[16px] lg:text-[18px] leading-7 text-white/65 transition-colors group-hover:text-white">
+              <p className="text-[16px] lg:text-[16px] leading-7 text-white/65 transition-colors group-hover:text-white">
                 A-21, 2nd Floor, BSI Business Park, Sector-63, <br className="hidden lg:block" /> Noida, Uttar Pradesh, India
               </p>
             </a>

@@ -5,7 +5,7 @@ type SaveAndCancelProps = {
   saveText?: string;
   cancelText?: string;
   handleClick?: any;
-  handleClick2: any;
+  handleClick2?: any;
   className?: string;
 };
 

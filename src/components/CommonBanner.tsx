@@ -26,8 +26,8 @@ export default function CommonBanner({
 }: CommonBannerProps) {
   const { isDesktop } = useResponsive()
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
-      <BackgroundEffects />
+    <section className="relative isolate overflow-hidden bg-[#121417] text-white">
+      {/* <BackgroundEffects /> */}
 
       <MaxWidth className="py-10 md:py-12 lg:py-24 mt-20 lg:mt-30">
         <Heading

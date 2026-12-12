@@ -868,20 +868,27 @@ export const staticData = {
   },
 
   contact: {
-    label: "LET'S CONNECT",
+    label: "Contact us",
     headingParts: [
-      {
-        text: "Let’s Build  ",
+      // {
+      //   text: "Let’s Build  ",
+      //   color: "#001845",
+      //   size: "clamp(24px, 4vw, 46px)",
+      //   weight: "700",
+      // },
+      // {
+      //   text: "Together.",
+      //   gradient: "linear-gradient(90deg, #A855F7, #7C3AED, #2563EB)",
+      //   size: "clamp(24px, 4vw, 46px)",
+      //   weight: "700",
+      // },
+            {
+        text: "Let’s talk.",
         color: "#001845",
         size: "clamp(24px, 4vw, 46px)",
         weight: "700",
       },
-      {
-        text: "Together.",
-        gradient: "linear-gradient(90deg, #A855F7, #7C3AED, #2563EB)",
-        size: "clamp(24px, 4vw, 46px)",
-        weight: "700",
-      },
+
     ],
     description:
       "Have an idea, a project, or a business challenge in mind? Tell us what you’re looking to build, and our team will get back to you with the right direction.",

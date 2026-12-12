@@ -61,10 +61,10 @@ const Page = () => {
   const { label, headingParts, description, data } = staticData?.contact;
   return (
     <div>
-      <CommonBanner label="Contact us" title={"Let’s talk."} />
-      <MaxWidth className="py-10 md:py-12 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-[1rem] lg:gap-[4rem]">
+      {/* <CommonBanner label="Contact us" title={"Let’s talk."} /> */}
+      <MaxWidth className="py-10 md:py-12 lg:py-24 mt-[10vh] grid grid-cols-1 lg:grid-cols-[48%_48%] flex justify-between gap-[1rem] lg:gap-[4rem]">
         <div className="my-auto">
-          <Heading accentColor="#001845" headingParts={headingParts} label={label} description={description} />
+          <Heading accentColor="#000000" headingParts={headingParts} label={"label"} description={description} />
           <div className="pt-[2rem] space-y-8 w-full lg:w-[60%]">
             {data?.map((item, idx: number) => {
               return (

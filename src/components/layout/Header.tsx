@@ -85,8 +85,8 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed shadow-2xl inset-x-0 top-0 z-50 w-full
-        transition-colors duration-500 ease-in-out bg-dark`}
+      className={`fixed inset-x-0 top-0 z-50 w-full
+        transition-colors duration-500 ease-in-out bg-[#121417]`}
     >
       <MaxWidth className="py-2 flex justify-between lg:py-1.5">
         <div
@@ -155,11 +155,11 @@ const Header = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed right-0 top-0 z-[101] flex h-dvh w-full flex-col overflow-hidden bg-dark/95 text-white sm:w-[90%] md:w-[85%] lg:w-[750px]"            >
+              className="fixed right-0 top-0 z-[101] flex h-dvh w-full flex-col overflow-hidden bg-[#000000] text-white sm:w-[90%] md:w-[85%] lg:w-[750px]"            >
               <div className="flex min-h-0 flex-1 flex-col p-6 sm:p-10 lg:p-12">
 
                 {/* Fixed Header */}
-                <div className="z-20 flex shrink-0 items-center justify-between border-b border-white/15 bg-dark/95 pb-6">
+                <div className="z-20 flex shrink-0 items-center justify-between border-b border-white/15 bg-[#000000] pb-6">
                   <Image
             src={logo}
             width={225}

@@ -15,38 +15,39 @@ type Service = {
 
 const Services = ({ data }: any) => {
   const { headingParts, label, list } = data || {};
-  const {isDesktop}=useResponsive();
+  const { isDesktop } = useResponsive();
   return (
-    <div className="relative">
+    <div className="relative bg-[#F5F5F5]">
 
-      <MaxWidth className=" overflow-hidden bg-white py-10 sm:py-12 lg:py-16">
+      <MaxWidth className=" overflow-hidden py-10 sm:py-12 lg:py-16">
 
-      {/* ================= HEADER ================= */}
-      <div className="mb-12 mx-auto w-full lg:w-[60%]">
-        {/* Left */}
-        <Heading as="h2" isCenter={true} headingParts={headingParts} description={data?.description}  />
-      </div>
+        {/* ================= HEADER ================= */}
+        <div className="mb-12 mx-auto w-full lg:w-[60%]">
+          {/* Left */}
+          <Heading as="h2" isCenter={true} headingParts={headingParts} description={data?.description} />
+        </div>
 
-      {/* ================= SERVICES ================= */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {list.map((service: any, index: number) => {
-          return (
-            <Link
-              key={service.title}
-              href={service.href}
-              className={`
+        {/* ================= SERVICES ================= */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {list.map((service: any, index: number) => {
+            return (
+              <Link
+                key={service.title}
+                href={service.href}
+                className={`
                   group relative
                   min-h-[270px]
                   border-b border-[#E8E8EE]
                   p-6
+                  bg-white
                   transition-all duration-300
                   hover:bg-[#FAF9FF]
                   border rounded-[10px]
                 `}
-            >
-              {/* Icon */}
-              <div
-                className="
+              >
+                {/* Icon */}
+                <div
+                  className="
                     flex h-11 w-11 mx-auto lg:mx-0 items-center justify-center
                     rounded-lg
                     bg-gradient-to-br
@@ -57,24 +58,24 @@ const Services = ({ data }: any) => {
                     transition-transform duration-300
                     group-hover:-translate-y-1
                   "
-              >
-                <Icon name={service.icon} size={20} strokeWidth={1.8} />
-              </div>
+                >
+                  <Icon name={service.icon} size={20} strokeWidth={1.8} />
+                </div>
 
-              {/* Content */}
-              <div className="mt-8">
-                <h3 className="text-[20px] text-center lg:text-left font-semibold tracking-[-0.01em] text-[#16161D]">
-                  {service.title}
-                </h3>
+                {/* Content */}
+                <div className="mt-8">
+                  <h3 className="text-[20px] text-center lg:text-left font-semibold tracking-[-0.01em] text-[#16161D]">
+                    {service.title}
+                  </h3>
 
-                <p className="mt-3 text-[16px] text-center lg:text-left leading-7 text-[#777780]">
-                  {service.description}
-                </p>
-              </div>
+                  <p className="mt-3 text-[16px] text-center lg:text-left leading-7 text-[#777780]">
+                    {service.description}
+                  </p>
+                </div>
 
-              {/* Arrow */}
-              <div
-                className="
+                {/* Arrow */}
+                <div
+                  className="
                     absolute bottom-5 right-5
                     flex h-7 w-7 items-center justify-center
                     text-[#9999A3]
@@ -82,13 +83,13 @@ const Services = ({ data }: any) => {
                     group-hover:translate-x-1
                     group-hover:text-[#7C3AED]
                   "
-              >
-                {/* <ArrowUpRight size={17} strokeWidth={1.8} /> */}
-              </div>
+                >
+                  {/* <ArrowUpRight size={17} strokeWidth={1.8} /> */}
+                </div>
 
-              {/* Hover Line */}
-              <div
-                className="
+                {/* Hover Line */}
+                <div
+                  className="
                     absolute bottom-0 left-0
                     h-[2px] w-0
                     bg-gradient-to-r
@@ -97,12 +98,12 @@ const Services = ({ data }: any) => {
                     transition-all duration-300
                     group-hover:w-full
                   "
-              />
-            </Link>
-          );
-        })}
-      </div>
-    </MaxWidth>
+                />
+              </Link>
+            );
+          })}
+        </div>
+      </MaxWidth>
     </div>
   );
 };
