@@ -63,7 +63,7 @@ const Banner = () => {
     <section
       ref={ref}
       id="hero-banner"
-      className="h-fit py-12 lg:h-screen w-full overflow-hidden bg-white bg-center bg-no-repeat"
+      className="h-fit pt-12 lg:h-screen w-full overflow-hidden bg-white bg-center bg-no-repeat"
     // style={{
     //   backgroundImage:
     //     "url('/images/home/modern-software-development-vector-24033583 (1).avif')",
@@ -73,7 +73,7 @@ const Banner = () => {
 
       {/* Content */}
       <MaxWidth className="my-auto lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 pt-20">
-        <div className="grid  grid-cols-1 lg:grid-cols-[45%_55%] justify-between gap-2 z-10">
+        <div className="grid  grid-cols-1 lg:grid-cols-[45%_55%] justify-between md:gap-2 z-10">
           <div className="space-y-10 my-auto">
             <div className="block">
               <div className={` space-y-3  `}>
@@ -179,7 +179,7 @@ const Banner = () => {
               />
             </div>
 
-            <div className="block mt-10 lg:mt-15 space-y-4">
+            <div className="hidden md:block mt-10 lg:mt-15 space-y-4">
               <h3 className="text-dark font-semibold text-[clamp(14px,2vw,20px)] uppercase">
                 Trusted By Business Workplace
               </h3>

@@ -194,7 +194,7 @@ export default function CaseStudies({ data }: any) {
             </div>
 
             <Link
-              href="/case-studies"
+              href="/portfolio"
               className="group ml-2 inline-flex items-center gap-3 rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:border-purple-500/50 hover:bg-white/[0.04]"
             >
               View All Projects

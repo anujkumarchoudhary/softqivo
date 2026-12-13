@@ -3,8 +3,12 @@ import { Rocket, Award, Users, Code2 } from "lucide-react";
 import MaxWidth from "./layout/MaxWidth";
 import Heading from "./common/Heading";
 import { useResponsive } from "../hooks/useResponsive";
+import Link from "next/link";
+import SaveAndCancel from "./common/SaveAndCancel";
+import { useRouter } from "next/navigation";
 
 export default function AboutSection() {
+  const router = useRouter();
   const { isDesktop } = useResponsive();
   const stats = [
     {
@@ -34,7 +38,7 @@ export default function AboutSection() {
       <MaxWidth className="relative">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* Left Content */}
-          <div>
+          <div className="space-y-8">
             <Heading
               isCenter={isDesktop ? false : true}
               isAccentLine={true}
@@ -52,21 +56,21 @@ export default function AboutSection() {
               ]}
             />
 
-            <p className="mt-6 text-center lg:text-left text-lg leading-relaxed text-gray-600">
+            <p className="text-center lg:text-left text-lg leading-relaxed text-gray-600">
               At SoftQivo, we combine technology, design, and creative thinking
               to build digital products that make businesses better.
             </p>
 
-            <p className="mt-4 text-center lg:text-left text-lg leading-relaxed text-gray-600">
+            <p className="text-center lg:text-left text-lg leading-relaxed text-gray-600">
               Whether you’re launching something new or improving an existing
               product, we focus on understanding the problem first — then
               creating a solution that is fast, intuitive, reliable, and built
               to evolve with your business.
             </p>
 
-            <button className="mt-8 w-full lg:w-fit rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-purple-500/30">
-              Learn More →
-            </button>
+            <SaveAndCancel saveText="Learn More" handleClick={()=>router.push("/about")} />
+
+          
           </div>
 
           {/* Right Stats */}
