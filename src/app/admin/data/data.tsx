@@ -1,22 +1,25 @@
-import { IoLayers } from "react-icons/io5";
-import { IoMdNotifications } from "react-icons/io";
-import { AiOutlineQuestionCircle } from "react-icons/ai";
+import { IoDocumentTextOutline, IoLayers } from "react-icons/io5";
+import { IoMdNotifications, IoMdNotificationsOutline } from "react-icons/io";
+import { AiOutlineQuestionCircle, AiOutlineUsergroupAdd } from "react-icons/ai";
 import { PiShoppingCartSimple } from "react-icons/pi";
 import { RiDashboardFill } from "react-icons/ri";
-import { FaServicestack } from "react-icons/fa";
+import { FaFileInvoice, FaServicestack } from "react-icons/fa";
 import { FaBlog } from "react-icons/fa";
-import { MdCategory, MdChalet, MdRoomPreferences } from "react-icons/md";
+import { MdCategory, MdChalet, MdOutlineDashboard, MdRoomPreferences } from "react-icons/md";
 
 import {
   HiClipboardDocument,
   HiOutlineChatBubbleLeftRight,
   HiOutlineUser,
 } from "react-icons/hi2";
-import { GoArrowSwitch } from "react-icons/go";
+import { GoArrowSwitch, GoProjectSymlink } from "react-icons/go";
 import { ChartBar } from "lucide-react";
+import { FiUsers } from "react-icons/fi";
+import { LiaFileInvoiceSolid } from "react-icons/lia";
+import { GrDocumentUser } from "react-icons/gr";
 
 export const menuData = [
-  { label: "Dashboard", path: "/admin", icon: <RiDashboardFill size={20} /> },
+  { label: "Dashboard", path: "/admin", icon: <MdOutlineDashboard size={20} /> },
   // {
   //   label: "Sales",
   //   icon: <PiShoppingCartSimple size={20} />,
@@ -40,35 +43,55 @@ export const menuData = [
   //     },
   //   ],
   // },
-    {
+  {
+    label: "Customers",
+    path: "/admin/customers",
+    icon: <FiUsers size={20} />,
+  },
+  {
+    label: "Projects",
+    path: "/admin/projects",
+    icon: <GoProjectSymlink size={20} />,
+  },
+  {
+    label: "Invoices",
+    path: "/admin/invoices",
+    icon: <IoDocumentTextOutline size={20} />,
+  },
+  {
     label: "Enquiry",
     path: "/admin/enquiry",
-    icon: <AiOutlineQuestionCircle size={20} />,
+    icon: <GrDocumentUser size={20} />,
   },
-    { label: "Blog", path: "/admin/blog", icon: <FaBlog size={20} /> },
-    // { label: "Redirects", path: "/admin/redirect", icon: <GoArrowSwitch size={20} /> },
+  // { label: "Blog", path: "/admin/blog", icon: <FaBlog size={20} /> },
+  // { label: "Redirects", path: "/admin/redirect", icon: <GoArrowSwitch size={20} /> },
 
-    // {
-    //   label: "Products Meta",
-    //   path: "/admin/products-meta",
-    //   icon: <FaServicestack size={20} />,
-    // },
-    // {
-    //   label: "Category",
-    //   path: "/admin/category",
-    //   icon: <MdCategory size={20} />,
-    // },
+  // {
+  //   label: "Products Meta",
+  //   path: "/admin/products-meta",
+  //   icon: <FaServicestack size={20} />,
+  // },
+  // {
+  //   label: "Category",
+  //   path: "/admin/category",
+  //   icon: <MdCategory size={20} />,
+  // },
 
   // ✅ SALES (with submenu)
-    {
-    label: "Chat",
-    path: "/admin/chat",
-    icon: <ChartBar size={20} />,
-  },
+  // {
+  //   label: "Chat",
+  //   path: "/admin/chat",
+  //   icon: <ChartBar size={20} />,
+  // },
   {
     label: "Notifications",
     path: "/admin/notification",
-    icon: <IoMdNotifications size={20} />,
+    icon: <IoMdNotificationsOutline size={20} />,
+  },
+    {
+    label: "Help & Support",
+    path: "/admin/help",
+    icon: <AiOutlineQuestionCircle size={20} />,
   },
   // {
   //   label: "Preference",

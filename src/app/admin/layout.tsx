@@ -17,10 +17,11 @@ import {
   MdKeyboardDoubleArrowLeft,
   MdKeyboardDoubleArrowRight,
   MdLogout,
+  MdOutlineKeyboardArrowDown,
 } from "react-icons/md";
 
 import { categoryConfig, menuData, Notifications } from "./data/data";
-import logo from "../../../public/softqivo_04.png";
+import logo from "../../../public/admin_logo.png";
 import Image from "next/image";
 import { BaseUrl } from "../baseurl";
 
@@ -115,7 +116,7 @@ export default function AdminLayout({
   return (
     <div className="min-h-screen overflow-x-clip">
       {/* ================= HEADER ================= */}
-      <header className="fixed top-0 left-0 z-50 flex w-full items-center justify-between gap-2 bg-white px-3 py-3 shadow-sm sm:px-6 sm:py-4 lg:px-10">
+      <header className="fixed top-0 left-0 z-50 flex w-full items-center justify-between gap-2 bg-white px-3 py-3 shadow-sm sm:px-6 sm:py-2 lg:px-10">
         {/* Header left section */}
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4 lg:gap-6">
           {/* Mobile menu toggle */}
@@ -147,9 +148,8 @@ export default function AdminLayout({
                 e.stopPropagation();
                 setIsOpen(!isOpen);
               }}
-              className={`${
-                isOpen ? "left-66.5" : "left-26.5"
-              } hidden cursor-pointer items-center justify-center p-2 transition-all duration-300 active:scale-95 lg:flex`}
+              className={`${isOpen ? "left-66.5" : "left-26.5"
+                } hidden cursor-pointer items-center justify-center p-2 transition-all duration-300 active:scale-95 lg:flex`}
             >
               {isOpen ? (
                 <MdKeyboardDoubleArrowLeft size={25} />
@@ -182,18 +182,19 @@ export default function AdminLayout({
                 className="z-50 text-green-600"
               />
 
-              {enquiries.length > 0 && (
+              {enquiries.length === 0 && (
                 <span className="absolute -top-2 -right-2 flex h-fit w-fit items-center justify-center rounded-full bg-red-500 px-2 py-0.5 text-[12px] font-bold text-white">
-                  {enquiries.length > 9 ? "9+" : enquiries.length}
+                  {/* {enquiries.length > 9 ? "9+" : enquiries.length} */}
+                  {enquiries.length > 9 ? "9+" : 9}
+
                 </span>
               )}
 
               <div
-                className={`absolute right-0 mt-3 w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl border border-primary/30 bg-white p-4 shadow-lg transition-all duration-200 ${
-                  open
-                    ? "visible opacity-100"
-                    : "invisible opacity-0 group-hover:visible group-hover:opacity-100"
-                }`}
+                className={`absolute right-0 mt-3 w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl border border-primary/30 bg-white p-4 shadow-lg transition-all duration-200 ${open
+                  ? "visible opacity-100"
+                  : "invisible opacity-0 group-hover:visible group-hover:opacity-100"
+                  }`}
               >
                 <div className="flex items-center gap-2">
                   <FaRegBell className="text-xl" />
@@ -207,11 +208,10 @@ export default function AdminLayout({
                       aria-label={`read ${index + 1}`}
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`rounded-full px-3 py-1 text-xs ${
-                        activeTab === tab
-                          ? "bg-black text-white"
-                          : "bg-gray-200"
-                      }`}
+                      className={`rounded-full px-3 py-1 text-xs ${activeTab === tab
+                        ? "bg-black text-white"
+                        : "bg-gray-200"
+                        }`}
                     >
                       {tab}
                     </button>
@@ -224,7 +224,7 @@ export default function AdminLayout({
                     ([type, items]: any) => {
                       const config =
                         categoryConfig[
-                          type as keyof typeof categoryConfig
+                        type as keyof typeof categoryConfig
                         ];
 
                       if (!config) return null;
@@ -315,16 +315,24 @@ export default function AdminLayout({
           {/* ================= PROFILE ================= */}
           <div className="relative group pb-2">
             <div className="flex items-center gap-2">
-              <div className="rounded-full bg-orange-100 p-2">
-                <BiUser
+              <div className="rounded-full flex gap-  bg-slate-200 p-2">
+                {/* <BiUser
                   size={25}
                   className="cursor-pointer text-orange-600"
+                /> */}
+                <Image
+                  src={userData?.profile || "/images/author/softqivo_ceo.png"}
+                  width={16}
+                  height={16}
+                  alt="Profile"
+                  className="h-7 w-7 rounded-full object-cover"
                 />
+                <MdOutlineKeyboardArrowDown size={20} />
               </div>
 
-              <p className="my-auto hidden py-1 font-semibold sm:block">
+              {/* <p className="my-auto hidden py-1 font-semibold sm:block">
                 {userData?.name?.split(" ")[0]}
-              </p>
+              </p> */}
             </div>
 
             <div className="invisible absolute right-0 mt-1 w-[min(15rem,calc(100vw-1.5rem))] rounded-2xl border border-secondary/30 bg-white opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
@@ -415,15 +423,13 @@ export default function AdminLayout({
                       className={`
                         relative mb-2 cursor-pointer rounded-r-full
                         transition-all duration-300
-                        ${
-                          showLabels
-                            ? "px-4 py-2"
-                            : "flex justify-center py-2"
+                        ${showLabels
+                          ? "px-4 py-2"
+                          : "flex justify-center py-2"
                         }
-                        ${
-                          isActive
-                            ? "text-white"
-                            : "text-gray-600 hover:text-black"
+                        ${isActive
+                          ? "text-white"
+                          : "text-gray-600 hover:text-black"
                         }
                       `}
                     >
@@ -436,17 +442,15 @@ export default function AdminLayout({
                       )}
 
                       <div
-                        className={`relative z-10 flex items-center ${
-                          showLabels ? "justify-between" : "justify-center"
-                        }`}
+                        className={`relative z-10 flex items-center ${showLabels ? "justify-between" : "justify-center"
+                          }`}
                       >
-                        <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex min-w-0 items-center gap-2">
                           <span
-                            className={`shrink-0 rounded-full p-2 ${
-                              isActive
-                                ? "bg-white/20 text-white"
-                                : "text-gray-500"
-                            }`}
+                            className={`shrink-0 rounded-full p-2 ${isActive
+                              ? "bg-white/20 text-white"
+                              : "text-gray-500"
+                              }`}
                           >
                             {menu.icon}
                           </span>
@@ -460,9 +464,8 @@ export default function AdminLayout({
 
                         {showLabels && (
                           <span
-                            className={`shrink-0 text-sm transition-transform duration-300 ${
-                              isOpenMenu ? "rotate-180" : ""
-                            }`}
+                            className={`shrink-0 text-sm transition-transform duration-300 ${isOpenMenu ? "rotate-180" : ""
+                              }`}
                           >
                             <MdKeyboardArrowDown size={20} />
                           </span>
@@ -477,20 +480,18 @@ export default function AdminLayout({
                       className={`
                         relative mb-2 block rounded-r-full
                         transition-all duration-300
-                        ${
-                          showLabels
-                            ? "px-4 py-2"
-                            : "flex justify-center py-2"
+                        ${showLabels
+                          ? "px-4 py-2"
+                          : "flex justify-center py-2"
                         }
-                        ${
-                          isActive
-                            ? "text-white"
-                            : "text-gray-600 hover:text-black"
+                        ${isActive
+                          ? "text-white"
+                          : "text-gray-600 hover:text-black"
                         }
                       `}
                     >
                       {isActive && (
-                        <span className="absolute bg-[#2E9B4F] inset-0 rounded-r-full border border-white/20 bg-linear-to-r from-primary/90 to-primary shadow-md backdrop-blur-md" />
+                        <span className="absolute inset-0 rounded-r-full border border-white/20 bg-gradient-to-r from-[#6143F9] to-[#9B7BFF] shadow-md backdrop-blur-md" />
                       )}
 
                       {/* {!isActive && (
@@ -498,22 +499,20 @@ export default function AdminLayout({
                       )} */}
 
                       <div
-                        className={`relative z-10 flex items-center ${
-                          showLabels ? "gap-3" : "justify-center"
-                        }`}
+                        className={`relative z-10 flex items-center ${showLabels ? "gap-3" : "justify-center"
+                          }`}
                       >
                         <span
-                          className={`shrink-0 rounded-full p-2 ${
-                            isActive
-                              ? "bg-white/20 text-white"
-                              : "text-gray-500"
-                          }`}
+                          className={`shrink-0 rounded-full p-2 ${isActive
+                            ? "bg-white/20 text-white"
+                            : "text-gray-500"
+                            }`}
                         >
                           {menu.icon}
                         </span>
 
                         {showLabels && (
-                          <p className={`truncate ${isActive ? "text-white":"text-[#000000]"} font-medium tracking-wide`}>
+                          <p className={`truncate ${isActive ? "text-white" : "text-[#000000]/80"} font-medium tracking-wide`}>
                             {menu.label}
                           </p>
                         )}
@@ -535,10 +534,9 @@ export default function AdminLayout({
                             className={`
                               relative block rounded-r-full py-3 pl-8 pr-4
                               transition-all duration-300
-                              ${
-                                isSubActive
-                                  ? "text-white"
-                                  : "text-gray-600 hover:text-black"
+                              ${isSubActive
+                                ? "text-white"
+                                : "text-gray-600 hover:text-black"
                               }
                             `}
                           >
@@ -552,9 +550,8 @@ export default function AdminLayout({
 
                             <div className="relative z-10 flex items-center gap-3">
                               <span
-                                className={`h-2 w-2 shrink-0 rounded-full ${
-                                  isSubActive ? "bg-white" : "bg-gray-400"
-                                }`}
+                                className={`h-2 w-2 shrink-0 rounded-full ${isSubActive ? "bg-white" : "bg-gray-400"
+                                  }`}
                               />
 
                               <span className="truncate text-[1rem] font-medium tracking-wide">
@@ -569,6 +566,19 @@ export default function AdminLayout({
                 </div>
               );
             })}
+            <div className="mt-12 bg-[#0355F7]/15 space-y-1 py-5 w- ml-[6%] rounded-lg ">
+              <Image src="/images/rocket.png" width={70} height={70} alt="img" className="mx-auto" />
+              <p className="text-black font-semibold text-center">Upgrade to Pro</p>
+              <p className="text-[15px] px-4 text-center">Unlock more powerful features for your business</p>
+              <button
+                type="submit"
+                // disabled={isSubmitting}
+                className="rounded-full text-[14px] w-fit cursor-pointer mt-4 flex justify-center mx-auto bg-[#6143F9] px-8 py-2.5 font-semibold text-white transition hover:bg-[#000000] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Upgrade Plan
+                {/* {isSubmitting ? "Sending..." : "Send Enquiry"} */}
+              </button>
+            </div>
           </div>
 
           {/* ================= SETTINGS ================= */}
