@@ -1,4 +1,4 @@
-import { bannerData } from '@/src/utills/serviceData'
+import { serviceData } from '@/src/utills/serviceData'
 import CommonBanner from '@/src/components/CommonBanner'
 import FinalCTA from '@/src/components/FinalCTA'
 import WhySoftQivo from '@/src/components/WhySoftQivo'
@@ -17,6 +17,7 @@ import CaseStudies_01 from '@/src/components/CaseStudies/CaseStudies_01'
 import CaseStudies_02 from '@/src/components/CaseStudies/CaseStudies_02'
 
 import type { Metadata } from "next";
+import WebDevelopmentServices from '@/src/components/Services/WebDevelopmentServices'
 
 export const metadata: Metadata = {
     title: "Web Development Services | Custom Website Development – SoftQivo",
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     },
 };
 const page = () => {
-  const { banner, services, process } = bannerData
+  const { banner, services, process } = serviceData
 
   return (
     <>
@@ -68,11 +69,12 @@ const page = () => {
       <div>
         <ServiceBanner data={banner} />
         <Services data={services} />
+        {/* <WebDevelopmentServices/> */}
         <CaseStudies_02 />
         <WhySoftQivo />
         <OurProcess />
         <Feedback />
-                <FinalCTA />
+        <FinalCTA />
         <FAQ />
       </div>
     </>
