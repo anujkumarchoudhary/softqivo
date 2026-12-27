@@ -4,26 +4,18 @@ import Image from "next/image";
 import MaxWidth from "../layout/MaxWidth";
 import { useInViewOnce } from "@/src/hooks/useInViewOnce";
 import { staticData } from "@/src/utills/Data";
-import Heading from "./Heading";
-// import banner_img from "../../../public/images/home/image_6.png";
-import banner_img from "../../../public/images/home/image_6.png";
 
 import SaveAndCancel from "./SaveAndCancel";
 import { useResponsive } from "@/src/hooks/useResponsive";
 import img_1 from "../../../public/images/partner/Better-Business-Bureau.png";
 import img_2 from "../../../public/images/partner/clutch.png";
-import img_3 from "../../../public/images/partner/google.png";
-import img_4 from "../../../public/images/partner/microsoft.png";
-import img_5 from "../../../public/images/partner/vercel.png";
-import { GrSecure } from "react-icons/gr";
-import { MdSecurity } from "react-icons/md";
-import { SiFsecure } from "react-icons/si";
 import BackgroundEffects from "../BackgroundEffects";
 import { useState } from "react";
 import GetEnquiryForm from "../form/GetEnquiryForm";
-import bgImage from '../../../public/images/home/banner_001.jpg'
 import { Sparkles } from "lucide-react";
 import CustomerCommunity from "../ui/CustomerCommunity";
+import Icon from "@/src/utills/iconMap ";
+import { BsCodeSlash } from "react-icons/bs";
 
 const partners = [
     {
@@ -96,7 +88,8 @@ const ServiceBanner = ({ data }: any) => {
                               bg-white/[0.04]
                             "
                                             >
-                                                <Sparkles className="h-3.5 w-3.5 text-purple-400" />
+                                                <BsCodeSlash className="h-3.5 w-3.5 text-purple-600"  />
+                                                {/* <Sparkles className="h-3.5 w-3.5 text-purple-400" /> */}
                                             </span>
                                             <span
                                                 className={`
@@ -113,7 +106,7 @@ const ServiceBanner = ({ data }: any) => {
                                                     color: "#000000",
                                                 }}
                                             >
-                                                {label}
+                                                {data?.label}
                                             </span>
                                         </div>}
 
@@ -123,7 +116,7 @@ const ServiceBanner = ({ data }: any) => {
 
                                 {/* Heading */}
                                 <h1 className="text-4xl md:text-5xl text-center lg:text-left lg:text-[clamp(2.15rem,5vw,3.5rem)] leading-tight font-semibold text-white">
-                                    {headingParts?.map((part, index) => (
+                                    {data?.headingParts?.map((part: any, index: number) => (
                                         <span
                                             key={index}
                                             style={{
@@ -142,7 +135,7 @@ const ServiceBanner = ({ data }: any) => {
                                 </h1>
 
                                 {/* Description */}
-                                {description && (
+                                {data?.description && (
                                     <p
                                         className={`
                     leading-8
@@ -153,7 +146,7 @@ const ServiceBanner = ({ data }: any) => {
                                             color: "#000000",
                                         }}
                                     >
-                                        {description}
+                                        {data?.description}
                                     </p>
                                 )}
                             </div>
@@ -179,27 +172,20 @@ const ServiceBanner = ({ data }: any) => {
                             />
                         </div>
 
-                        <div className="hidden md:block mt-10 lg:mt-15 space-y-4">
-                            <h3 className="text-dark font-semibold text-[clamp(14px,2vw,20px)] uppercase">
-                                Trusted By Business Workplace
-                            </h3>
-                            {/* <div className="flex gap-4 lg:gap-4 ">
-                {partners.map((partner, index) => (
-                  <div key={index} className="flex items-center justify-center">
-                    <Image
-                      src={partner.image}
-                      width={150}
-                      height={60}
-                      alt={partner.name}
-                    />
-                  </div>
-                ))}
-              </div> */}
-                            <CustomerCommunity />
+                        <div className="flex gap-10 mt-20">
+                            {data?.keyHighlights?.map((item: any, idx: number) => {
+                                return (
+                                    <div key={idx} className="w-30 ">
+                                        <Image src={item?.icon} width={50} height={50} alt={item.text} />
+                                        <p className="text-[16px] font-medium leading-5">{item.text}</p>
+                                    </div>
+                                )
+                            })}
+                            {/* <CustomerCommunity /> */}
                         </div>
                     </div>
                     <div className="relative h-full w-full aspect-square">
-                        <Image src={banner_img} alt="Banner Image" fill className="object-contain" />
+                        <Image src={data?.img} alt="Banner Image" fill className="object-contain" />
                     </div>
                 </div>
             </MaxWidth>

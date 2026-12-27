@@ -19,7 +19,7 @@ const OurServices = ({ data }: any) => {
   return (
     <div className="relative">
 
-      <MaxWidth className=" overflow-hidden bg-white py-10 sm:py-12 lg:py-16">
+      <MaxWidth className=" overflow-hidden bg-[#FAF9FF] py-10 sm:py-12 lg:py-16">
 
       {/* ================= SERVICES ================= */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

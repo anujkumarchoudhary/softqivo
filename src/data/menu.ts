@@ -14,7 +14,7 @@ export const footerMenuData = [
   { title: "Contact", link: "/contact" },
   { title: "Sitemap", link: "/sitemap" },
 
-  { title: "Web Development", link: "#" },
+  { title: "Web Development", link: "/web-development-services" },
   { title: "Software Development", link: "#" },
   { title: "App Development", link: "#" },
   { title: "CRM Development", link: "#" },

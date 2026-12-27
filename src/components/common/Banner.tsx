@@ -73,7 +73,7 @@ const Banner = () => {
 
       {/* Content */}
       <MaxWidth className="my-auto lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-y-1/2 lg:-translate-x-1/2 pt-20">
-        <div className="grid  grid-cols-1 lg:grid-cols-[45%_55%] justify-between md:gap-2 z-10">
+        <div className="grid  grid-cols-1 lg:grid-cols-[48%_50%] justify-between md:gap-2 z-10">
           <div className="space-y-10 my-auto">
             <div className="block">
               <div className={` space-y-3  `}>

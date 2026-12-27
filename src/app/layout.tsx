@@ -55,16 +55,13 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL("https://softqivo.com"),
 
-  title: {
-    default: "Web Development Company in Noida & Digital Solutions | SoftQivo",
-    template: "%s | SoftQivo",
-  },
+  title: "SoftQivo Technology | Web Development & Software Solutions",
   icons: {
     icon: "/icon.svg",
   },
 
   description:
-    "SoftQivo is a technology company delivering custom software development, web development, modern digital solutions, and scalable applications to help businesses grow.",
+    "Transform your ideas into powerful digital experiences with modern web development, custom software, and scalable SaaS solutions.",
 
   keywords: [
     "SoftQivo",

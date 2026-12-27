@@ -23,8 +23,23 @@ export const staticData = {
       label: "SOFTWARE • QUALITY • INNOVATION",
 
       headingParts: [
+        // {
+        //   text: "Your Ideas, ",
+        //   color: "#000000",
+        //   font: "playfair",
+        //   style: "italic",
+        //   weight: "400",
+        // },
+
+        // {
+        //   text: " Our Expertise in Web Development",
+        //   color: "#000000",
+        //   weight: "600",
+        //   // gradient:
+        //   //   "linear-gradient(90deg, #A855F7 0%, #7C3AED 50%, #2563EB 100%)",
+        // },
         {
-          text: "Your Ideas, ",
+          text: "Turning Ideas ",
           color: "#000000",
           font: "playfair",
           style: "italic",
@@ -32,12 +47,27 @@ export const staticData = {
         },
 
         {
-          text: " Our Expertise in Web Development",
+          text: " Into Powerful Digital Experiences.",
           color: "#000000",
           weight: "600",
           // gradient:
           //   "linear-gradient(90deg, #A855F7 0%, #7C3AED 50%, #2563EB 100%)",
         },
+        //        {
+        //   text: "Big Ideas. ",
+        //   color: "#000000",
+        //   font: "playfair",
+        //   // style: "italic",
+        //   weight: "600",
+        // },
+
+        // {
+        //   text: " Powerful Technology. Real Results.",
+        //   color: "#000000",
+        //   weight: "600",
+        //   // gradient:
+        //   //   "linear-gradient(90deg, #A855F7 0%, #7C3AED 50%, #2563EB 100%)",
+        // },
       ],
 
       description:
@@ -105,7 +135,7 @@ export const staticData = {
           href: "#",
           icon: "Cloud",
         },
-                {
+        {
           title: "Digital Marketing",
           description:
             "We develop custom software tailored to your business workflows, combining secure architecture, powerful functionality, integrations, and scalable technology.",

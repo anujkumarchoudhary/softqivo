@@ -33,6 +33,7 @@ import {
   Palette,
   Boxes,
   Cloud,
+  
 } from "lucide-react";
 import { AiOutlineSafety } from "react-icons/ai";
 import { FaFacebookF, FaInstagram, FaLightbulb, FaLinkedinIn, FaRegLightbulb, FaRegUser, FaTwitter } from "react-icons/fa";
@@ -40,6 +41,7 @@ import { FaBuildingUser, FaGithub } from "react-icons/fa6";
 import { HiLightBulb } from "react-icons/hi";
 import { IoRocketOutline } from "react-icons/io5";
 import { LuHandshake } from "react-icons/lu";
+import { MdRocketLaunch } from "react-icons/md";
 
 const iconMap = {
   FaBuildingUser,
@@ -53,6 +55,7 @@ const iconMap = {
   FaRegUser,
   LuHandshake,
   IoRocketOutline,
+  MdRocketLaunch,
   Code2,
   Layers3,
   Smartphone,

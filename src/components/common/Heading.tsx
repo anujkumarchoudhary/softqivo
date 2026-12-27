@@ -311,7 +311,7 @@ const Heading = ({
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-10"
             }
-      mt-6 lg:mt-8
+      mt-2 lg:mt-2
     `}
           style={{
             color: textColor,
