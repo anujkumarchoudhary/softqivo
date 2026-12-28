@@ -1,4 +1,5 @@
-import { Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import Link from "next/link";
 
 type HeadingPart = {
   text: string;
@@ -15,6 +16,8 @@ type HeadingPart = {
 
 type HeadingProps = {
   label?: string;
+  isVarticle?: boolean;
+  isButtonRightEnd?: boolean;
   isAccentCircle?: boolean;
   isAccentLine?: boolean;
   isSparkles?: boolean;
@@ -67,7 +70,7 @@ const headingDefaults = {
   h3: {
     fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
     fontWeight: 600,
-    lineHeight: "clamp(3.4, 1.2, 1.25)",
+    lineHeight: "clamp(1.2, 1.15, 1.2)",
   },
   h4: {
     fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)",
@@ -89,6 +92,8 @@ const headingDefaults = {
 const Heading = ({
   label,
   labelColor,
+  isVarticle,
+  isButtonRightEnd,
   accentColor,
   isSparkles,
   isAccentCircle,
@@ -107,7 +112,7 @@ const Heading = ({
 }: HeadingProps) => {
   const defaultHeading = headingDefaults[Tag];
   return (
-    <div className={` space-y-3  ${isCenter ? "text-center" : ""}`}>
+    <div className={`w-full space-y-3  ${isCenter ? "text-center" : ""}`}>
       {/* Label */}
       {label && (
         <div
@@ -200,126 +205,284 @@ const Heading = ({
             style={{ backgroundColor: accentColor ?? "#A855F7", animationDelay: "0.5s", }} 
             
             /> */}
-            </div>}
+          </div>}
         </div>
       )}
 
-      {/* Heading */}
-      <Tag
-        className={`
+      {isVarticle ?
+        <div className="grid grid-cols-[45%_45%] w-full justify-between">
+          {/* Heading */}
+          <div className="">
+            <Tag
+              className={`
     transition-all text-center duration-700 delay-150
     ${isCenter ? "text-center" : "text-left"}
     ${className}
     ${isVisible
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 translate-y-10"
-          }
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-10"
+                }
   `}
-      >
-        {(() => {
-          let wordCount = 0;
+            >
+              {(() => {
+                let wordCount = 0;
 
-          return headingParts?.map((part, partIndex) => {
-            const isPartGradient = Boolean(part.gradient);
+                return headingParts?.map((part, partIndex) => {
+                  const isPartGradient = Boolean(part.gradient);
 
-            // Split while preserving whitespace
-            const words = part.text.split(/(\s+)/);
-
-            return (
-              <span key={partIndex}>
-                {words.map((word, wordIndex) => {
-                  const isWhitespace = /^\s+$/.test(word);
-
-                  if (isWhitespace) {
-                    return word;
-                  }
-
-                  wordCount++;
-
-                  const shouldBreak = wordCount === breakIndex;
+                  // Split while preserving whitespace
+                  const words = part.text.split(/(\s+)/);
 
                   return (
-                    <span key={wordIndex}>
-                      <span
-                        className={`inline ${part.className ?? ""}`}
-                        style={{
-                          color: isPartGradient
-                            ? "transparent"
-                            : part.color ?? textColor,
+                    <span key={partIndex}>
+                      {words.map((word, wordIndex) => {
+                        const isWhitespace = /^\s+$/.test(word);
 
-                          backgroundImage: isPartGradient
-                            ? part.gradient
-                            : undefined,
+                        if (isWhitespace) {
+                          return word;
+                        }
 
-                          backgroundClip: isPartGradient
-                            ? "text"
-                            : undefined,
+                        wordCount++;
 
-                          WebkitBackgroundClip: isPartGradient
-                            ? "text"
-                            : undefined,
+                        const shouldBreak = wordCount === breakIndex;
 
-                          WebkitTextFillColor: isPartGradient
-                            ? "transparent"
-                            : undefined,
+                        return (
+                          <span key={wordIndex}>
+                            <span
+                              className={`inline ${part.className ?? ""}`}
+                              style={{
+                                color: isPartGradient
+                                  ? "transparent"
+                                  : part.color ?? textColor,
 
-                          fontFamily: part.font
-                            ? fontMap[part.font] || part.font
-                            : undefined,
+                                backgroundImage: isPartGradient
+                                  ? part.gradient
+                                  : undefined,
 
-                          fontStyle: part.style,
+                                backgroundClip: isPartGradient
+                                  ? "text"
+                                  : undefined,
 
-                          fontSize:
-                            part.size ?? defaultHeading.fontSize,
+                                WebkitBackgroundClip: isPartGradient
+                                  ? "text"
+                                  : undefined,
 
-                          fontWeight:
-                            part.weight ?? defaultHeading.fontWeight,
+                                WebkitTextFillColor: isPartGradient
+                                  ? "transparent"
+                                  : undefined,
 
-                          lineHeight:
-                            part.lineHeight ?? defaultHeading.lineHeight,
+                                fontFamily: part.font
+                                  ? fontMap[part.font] || part.font
+                                  : undefined,
 
-                          letterSpacing:
-                            part.letterSpacing ?? undefined,
-                        }}
-                      >
-                        {word}
-                      </span>
+                                fontStyle: part.style,
 
-                      {shouldBreak && <br />}
+                                fontSize:
+                                  part.size ?? defaultHeading.fontSize,
+
+                                fontWeight:
+                                  part.weight ?? defaultHeading.fontWeight,
+
+                                lineHeight:
+                                  part.lineHeight ?? defaultHeading.lineHeight,
+
+                                letterSpacing:
+                                  part.letterSpacing ?? undefined,
+                              }}
+                            >
+                              {word}
+                            </span>
+
+                            {shouldBreak && <br />}
+                          </span>
+                        );
+                      })}
                     </span>
                   );
-                })}
-              </span>
-            );
-          });
-        })()}
-      </Tag>
+                });
+              })()}
+            </Tag>
 
-      {/* Description */}
-      {description && (
-        <p
-          className={`
+            {/* Description */}
+            {(!isButtonRightEnd && description) && (
+              <p
+                className={`
       transition-all
       duration-700
       delay-300
       leading-8
       ${isCenter
-              ? "mx-auto text-center"
-              : "mx-auto lg:mx-0 text-left lg:w-full"
-            }
+                    ? "mx-auto text-center"
+                    : "mx-auto lg:mx-0 text-left lg:w-full"
+                  }
       ${isVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-10"
-            }
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-10"
+                  }
       mt-2 lg:mt-2
     `}
-          style={{
-            color: textColor,
-          }}
-        >
-          {description}
-        </p>
-      )}
+                style={{
+                  color: textColor,
+                }}
+              >
+                {description}
+              </p>
+            )}
+          </div>
+          <div className="flex  justify-end h-fit">
+            {/* Description */}
+            {(isButtonRightEnd && description) && (
+              <p
+                className={`
+      transition-all
+      duration-700
+      delay-300
+      leading-8
+      ${isCenter
+                    ? "mx-auto text-center"
+                    : "mx-auto lg:mx-0 text-left lg:w-full"
+                  }
+      ${isVisible
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-10"
+                  }
+      mt-2 lg:mt-2
+    `}
+                style={{
+                  color: textColor,
+                }}
+              >
+                {description}
+              </p>
+            )}
+            <Link
+              href="/contact"
+              className="inline-flex w-fit items-center gap-3 rounded-full border border-gray-300 px-6 py-3.5 text-sm font-semibold text-gray-900 transition hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+            >
+              Discuss Your Project
+              <ArrowUpRight size={18} />
+            </Link>
+          </div>
+
+        </div>
+        :
+        <div>
+          {/* Heading */}
+          <Tag
+            className={`
+    transition-all text-center duration-700 delay-150
+    ${isCenter ? "text-center" : "text-left"}
+    ${className}
+    ${isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-10"
+              }
+  `}
+          >
+            {(() => {
+              let wordCount = 0;
+
+              return headingParts?.map((part, partIndex) => {
+                const isPartGradient = Boolean(part.gradient);
+
+                // Split while preserving whitespace
+                const words = part.text.split(/(\s+)/);
+
+                return (
+                  <span key={partIndex}>
+                    {words.map((word, wordIndex) => {
+                      const isWhitespace = /^\s+$/.test(word);
+
+                      if (isWhitespace) {
+                        return word;
+                      }
+
+                      wordCount++;
+
+                      const shouldBreak = wordCount === breakIndex;
+
+                      return (
+                        <span key={wordIndex}>
+                          <span
+                            className={`inline ${part.className ?? ""}`}
+                            style={{
+                              color: isPartGradient
+                                ? "transparent"
+                                : part.color ?? textColor,
+
+                              backgroundImage: isPartGradient
+                                ? part.gradient
+                                : undefined,
+
+                              backgroundClip: isPartGradient
+                                ? "text"
+                                : undefined,
+
+                              WebkitBackgroundClip: isPartGradient
+                                ? "text"
+                                : undefined,
+
+                              WebkitTextFillColor: isPartGradient
+                                ? "transparent"
+                                : undefined,
+
+                              fontFamily: part.font
+                                ? fontMap[part.font] || part.font
+                                : undefined,
+
+                              fontStyle: part.style,
+
+                              fontSize:
+                                part.size ?? defaultHeading.fontSize,
+
+                              fontWeight:
+                                part.weight ?? defaultHeading.fontWeight,
+
+                              lineHeight:
+                                part.lineHeight ?? defaultHeading.lineHeight,
+
+                              letterSpacing:
+                                part.letterSpacing ?? undefined,
+                            }}
+                          >
+                            {word}
+                          </span>
+
+                          {shouldBreak && <br />}
+                        </span>
+                      );
+                    })}
+                  </span>
+                );
+              });
+            })()}
+          </Tag>
+
+          {/* Description */}
+          {description && (
+            <p
+              className={`
+      transition-all
+      duration-700
+      delay-300
+      leading-8
+      ${isCenter
+                  ? "mx-auto text-center"
+                  : "mx-auto lg:mx-0 text-left lg:w-full"
+                }
+      ${isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-10"
+                }
+      mt-2 lg:mt-2
+    `}
+              style={{
+                color: textColor,
+              }}
+            >
+              {description}
+            </p>
+          )}</div>}
     </div>
   );
 };
