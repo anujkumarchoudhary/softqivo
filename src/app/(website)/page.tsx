@@ -16,6 +16,7 @@ import { homePageSchema } from "@/@core/lib/schema/pages/homePageSchema";
 import JsonLd from "@/@core/lib/schema/JsonLd";
 import ProcessSection3 from "@/src/components/ProcessSection3";
 import KeyStats from "@/src/components/KeyStats";
+import OurProcess from "@/src/components/OurProcess/OurProcess";
 const page = () => {
   const { services, caseStudies, process, team, blogs, technologes, finalCta } =
     staticData?.home;
@@ -26,16 +27,17 @@ const page = () => {
       <div>
         <Banner />
         {/* <KeyStats/> */}
-          <Services data={services} />
-          <CaseStudies data={caseStudies} />
-          <About />
-          <ProcessSection3 />
-          <TeamSection data={team}/>
-          <TechnologySection data={technologes} />
-          <Feedback />
-          <Blog data={blogs} />
-          <FAQ />
-          <FinalCTA />
+        <Services data={services} />
+        <About />
+        <CaseStudies data={caseStudies} />
+        {/* <ProcessSection3 /> */}
+        <OurProcess />
+        <TechnologySection data={technologes} />
+        {/* <TeamSection data={team} /> */}
+        <Feedback />
+        <Blog data={blogs} />
+        <FAQ />
+        <FinalCTA />
       </div>
     </>
   );

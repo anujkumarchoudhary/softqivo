@@ -38,6 +38,7 @@ const Blog = ({ data }: any) => {
   const [top, bottom] = data?.padding ?? ["4rem", "4rem"]
   return (
     <section
+    className="bg-[#f5f5f5]"
       ref={ref}
       style={{ paddingTop: top, paddingBottom: bottom }}
     >

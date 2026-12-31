@@ -60,8 +60,8 @@ export const metadata: Metadata = {
 const Page = () => {
   const { label, headingParts, description, data } = staticData?.contact;
   return (
-    <div>
-      <CommonBanner label="Contact us" title={"Let’s talk."} />
+    <div className="pt-10 lg:pt-16">
+      {/* <CommonBanner label="Contact us" title={"Let’s talk."} /> */}
       <MaxWidth className="py-10 md:py-12 lg:py-24 grid grid-cols-1 lg:grid-cols-[50%_45%] flex justify-between gap-[1rem] lg:gap-[4rem]">
         <div className="my-auto">
           <Heading accentColor="#000000" headingParts={headingParts} label={"label"} description={description} />

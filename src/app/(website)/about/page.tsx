@@ -65,9 +65,9 @@ const Page = () => {
       const { banner, blogs } =
     staticData?.about;
   return (
-    <div>
+    <div className="pt-10 lg:pt-16">
       {/* <AboutBanner data={banner}/> */}
-      <CommonBanner label="About Us" title="About."/>
+      {/* <CommonBanner label="About Us" title="About."/> */}
       <OurStory />
       <OurProcess data={process} />
       <TeamSection data={team} />

@@ -220,7 +220,7 @@ interface FinalCTAProps {
 export default function FinalCTA() {
   const [open, setOpen] = useState(false);
   return (
-    <section className="bg-[#FFFFFF] md:px-[5%] py-10 rounded-[20px] lg:py-16">
+    <section className="bg-[#FFFFFF] md:px-[5%] pb-10 rounded-[20px] lg:pb-16">
       <>
         <motion.div
           initial={{ opacity: 0, scaleX: 0.96 }}

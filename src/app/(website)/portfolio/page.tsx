@@ -55,13 +55,13 @@ export const metadata: Metadata = {
 
 function page() {
   return (
-    <div>
-      <CommonBanner
+    <div className="pt-10 lg:pt-16">
+      {/* <CommonBanner
         breakIndex={5}
         label="work"
         title="Our work."
         breadcrumb="Portfolio"
-      />
+      /> */}
       <OurPortfolio />
     </div>
   );

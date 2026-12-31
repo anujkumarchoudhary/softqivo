@@ -85,7 +85,7 @@ const FAQ = () => {
                   className={`
             group
             transition-all duration-300 rounded-[10px]
-            ${activeIndex === index ? "bg-[#FFFFFF]/90 hover:bg-[#FFFFFF]/90" : "hover:bg-[#FFFFFF]/10"}
+            ${activeIndex === index ? "bg-[#000000]/90 hover:bg-[#000000]/90" : "hover:bg-[#FFFFFF]/10"}
             ${index !== 0 ? "border-t border-black/10" : ""}
             ${index === faqData.length - 1 ? "border-b-0" : ""}
           `}
@@ -98,13 +98,13 @@ const FAQ = () => {
                   >
                     <div className="flex gap-2 text-lg font-medium md:text-xl
                 transition-colors duration-300">
-                      <span>Q{index+1}.</span>
+                      <span className={`${isOpen ? "text-[#FFFFFF]" : "text-black/80"}`}>Q{index+1}.</span>
                       <h3
                       className={`
                 text-lg font-semibold md:text-xl
                 transition-colors duration-300
                 ${isOpen
-                          ? "text-[#000000]"
+                          ? "text-[#FFFFFF]"
                           : "text-primary-bg group-hover:text-primary-bg"
                         }
               `}
@@ -119,7 +119,7 @@ const FAQ = () => {
                 rounded-full border
                 transition-all duration-300
                 ${isOpen
-                          ? "rotate-45 border-primary-bg bg-[#121417] text-light"
+                          ? "rotate-45 border-primary-bg bg-[#121417] text-white"
                           : "border-black/10 bg-transparent text-dark group-hover:border-primary-bg group-hover:bg-primary-bg group-hover:text-dark"
                         }
               `}
@@ -139,7 +139,7 @@ const FAQ = () => {
             `}
                   >
                     <div className="overflow-hidden">
-                      <p className={`w-full text-[16px] md:max-w-3xl px-5 pb-6 pr-12 leading-7  md:px-6 text-black/80`}>
+                      <p className={`w-full text-[16px] font-light md:max-w-3xl px-5 pb-6 pr-12 leading-7 ${isOpen ? "text-[#FFFFFF]" : "text-black/80"}  md:px-6`}>
                         {faq.answer}
                       </p>
                     </div>

@@ -11,7 +11,7 @@ const Sitemap = () => {
   const data = staticData?.sitemap;
 
   return (
-    <main className="bg-white text-black">
+    <main className="bg-white text-black pt-10 lg:pt-16">
       {/* Hero */}
       {/* <section className="relative overflow-hidden border-b border-black/10">
         <MaxWidth className="py-20 lg:py-28">
@@ -36,7 +36,7 @@ const Sitemap = () => {
           </div>
         </MaxWidth>
       </section> */}
-      <CommonBanner label="SiteMap" title="Sitemap"/>
+      {/* <CommonBanner label="SiteMap" title="Sitemap"/> */}
 
       {/* Sitemap Links */}
       <MaxWidth className="py-16 lg:py-24">

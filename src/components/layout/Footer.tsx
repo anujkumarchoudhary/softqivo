@@ -77,7 +77,7 @@ const Footer = () => {
                 aria-label="FaLinkedinIn"
                 className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaLinkedinIn" size={25} className="text-light group-hover:text-dark" />
+                <Icon name="FaLinkedinIn" size={25} className="text-white group-hover:text-dark" />
               </a></div>
 
               <div className="group"><a
@@ -87,7 +87,7 @@ const Footer = () => {
                 aria-label="FaInstagram"
                 className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaInstagram" size={25} className="text-light group-hover:text-dark" />
+                <Icon name="FaInstagram" size={25} className="text-white group-hover:text-dark" />
               </a></div>
 
               <div className="group"><a
@@ -97,7 +97,7 @@ const Footer = () => {
                 aria-label="SoftQivo on X"
                 className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaTwitter" size={25} className="text-light group-hover:text-dark" />
+                <Icon name="FaTwitter" size={25} className="text-white group-hover:text-dark" />
               </a>
               </div>
             </div>
@@ -175,7 +175,7 @@ const Footer = () => {
           {/* Phone */}
           <div className="flex gap-3">
             <div className="mt-1 shrink-0">
-              <Icon name="phone" size={20} className="text-light" />
+              <Icon name="phone" size={20} className="text-white" />
             </div>
 
 
@@ -194,7 +194,7 @@ const Footer = () => {
           {/* Email */}
           <div className="flex gap-3">
             <div className="mt-1 shrink-0">
-              <Icon name="mail" size={20} className="text-light" />
+              <Icon name="mail" size={20} className="text-white" />
             </div>
 
             <div>
@@ -210,7 +210,7 @@ const Footer = () => {
           </div>
           {/* Address */}
           <div className="flex gap-3">
-            <Icon name="location" size={20} className="mt-1 shrink-0 text-light" />
+            <Icon name="location" size={20} className="mt-1 shrink-0 text-white" />
 
             <a
               href="https://share.google/E7oFNNvoY9Nm77Ais"

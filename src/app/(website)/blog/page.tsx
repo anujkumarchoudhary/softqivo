@@ -58,8 +58,8 @@ function page() {
   const { blogs2 } =
     staticData?.home;
   return (
-    <div>
-      <CommonBanner label="blogs" title={"Our Blogs."}/>
+    <div className="pt-10 lg:pt-16">
+      {/* <CommonBanner label="blogs" title={"Our Blogs."}/> */}
       <Blog data={blogs2} />
     </div>
   );
