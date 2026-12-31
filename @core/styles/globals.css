@@ -5,6 +5,11 @@
   --font-poppins: var(--font-poppins);
   --font-montserrat: var(--font-montserrat);
   --font-playfair: var(--font-playfair);
+  /* Custom Breakpoints */
+  --breakpoint-1440: 1440px;
+  --breakpoint-1447: 1447px;
+  --breakpoint-1700: 1700px;
+  --breakpoint-1920: 1920px;
 }
 
 :root {
@@ -16,32 +21,38 @@
   --secondary: #fb9100;
 
   --gradient-primary: linear-gradient(180deg, #00ffc5 0%, #2830f3 100%);
-  --gradient-secondary: linear-gradient(180deg,
-      #00ffc5 0%,
-      #2830f3 55%,
-      #ffffff 100%);
+  --gradient-secondary: linear-gradient(
+    180deg,
+    #00ffc5 0%,
+    #2830f3 55%,
+    #ffffff 100%
+  );
 
   /* RIGHT → LEFT */
   --gradient-primary-rl: linear-gradient(270deg, #00ffc5 0%, #2830f3 100%);
-  --gradient-secondary-rl: linear-gradient(270deg,
-      #00ffc5 0%,
-      #2830f3 55%,
-      #ffffff 100%);
+  --gradient-secondary-rl: linear-gradient(
+    270deg,
+    #00ffc5 0%,
+    #2830f3 55%,
+    #ffffff 100%
+  );
 
   /* LEFT → RIGHT */
   --gradient-primary-lr: linear-gradient(90deg, #00ffc5 0%, #5694e5 100%);
-  --dark-gradientt-primary-lr: linear-gradient(90deg,
-      #00ffc5 0%,
-      #2830f3 100%);
-  --gradient-secondary-lr: linear-gradient(90deg,
-      #00ffc5 0%,
-      #2830f3 55%,
-      #ffffff 100%);
+  --dark-gradientt-primary-lr: linear-gradient(90deg, #00ffc5 0%, #2830f3 100%);
+  --gradient-secondary-lr: linear-gradient(
+    90deg,
+    #00ffc5 0%,
+    #2830f3 55%,
+    #ffffff 100%
+  );
 
-  --gradient-primary-br: linear-gradient(90deg,
-      #4f23e7 0%,
-      #0069ff 40%,
-      #00ffc5 100%);
+  --gradient-primary-br: linear-gradient(
+    90deg,
+    #4f23e7 0%,
+    #0069ff 40%,
+    #00ffc5 100%
+  );
 }
 
 @theme inline {
@@ -224,7 +235,7 @@
   background: var(--gradient-primary-lr);
 }
 
-.border-gradient-new>div {
+.border-gradient-new > div {
   background: white;
   border-radius: 14px;
 }
@@ -258,10 +269,9 @@ body {
 }
 
 .border-gradient-new,
-.border-gradient-new>div {
+.border-gradient-new > div {
   contain: layout style paint;
 }
-
 
 /* .character-color {
   display: inline-block;
@@ -304,8 +314,6 @@ body {
   color: var(--character-active-color);
 }
 
-
-
 .running-border-card {
   position: relative;
   border-radius: 30px;
@@ -320,12 +328,14 @@ body {
   inset: -150%;
   z-index: -1;
 
-  background: conic-gradient(from 0deg,
-      transparent 0deg,
-      transparent 340deg,
-      #0b52e6 350deg,
-      #fb9100 356deg,
-      transparent 360deg);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 340deg,
+    #0b52e6 350deg,
+    #fb9100 356deg,
+    transparent 360deg
+  );
 
   opacity: 0;
 }
@@ -375,7 +385,8 @@ body {
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
 
@@ -385,7 +396,8 @@ body {
 }
 
 @keyframes float-slow {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
 

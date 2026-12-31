@@ -36,8 +36,8 @@ const SaveAndCancel = ({
           to-[#2563EB]
           px-5 lg:px-6 py-3
           text-[14px]
-          sm:text-[18px]
-          font-medium
+          sm:text-[16px]
+          font-semibold
           text-white
           shadow-lg
           shadow-purple-500/20
@@ -72,8 +72,8 @@ const SaveAndCancel = ({
           bg-black/[0.02]
           px-5 lg:px-6 py-3
           text-[14px]
-          sm:text-[18px]
-          font-medium
+          sm:text-[16px]
+          font-semibold
           text-black
           transition-all
           duration-300

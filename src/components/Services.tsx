@@ -64,11 +64,11 @@ const Services = ({ data }: any) => {
 
                 {/* Content */}
                 <div className="mt-8">
-                  <h3 className="text-[20px] text-center lg:text-left font-semibold tracking-[-0.01em] text-[#16161D]">
+                  <h3 className="text-center lg:text-left font-semibold tracking-[-0.01em] text-[#16161D]">
                     {service.title}
                   </h3>
 
-                  <p className="mt-3 text-[16px] text-center lg:text-left leading-7 text-[#777780]">
+                  <p className="mt-3 text-[15px] text-center lg:text-left leading-7 text-[#777780]">
                     {service.description}
                   </p>
                 </div>

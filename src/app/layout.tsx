@@ -1,7 +1,27 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import { Geist, Geist_Mono, Inter, Mona_Sans, Montserrat, Playfair_Display, Poppins, Roboto_Mono } from "next/font/google";
+import "../../@core/styles/globals.css";
+import "../../@core/styles/typography.css";
+
+import {
+  Geist,
+  Geist_Mono,
+  Inter,
+  Mona_Sans,
+  Montserrat,
+  Playfair_Display,
+  Poppins,
+  Roboto_Mono,
+  Urbanist,
+} from "next/font/google";
+
 import Script from "next/script";
+
+const urbanist = Urbanist({
+  variable: "--font-urbanist",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700", "800"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +45,6 @@ const poppins = Poppins({
   display: "swap",
   weight: ["300", "400", "500", "600", "700", "800"],
 });
-
 
 const inter = Inter({
   variable: "--font-inter",
@@ -56,6 +75,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://softqivo.com"),
 
   title: "SoftQivo Technology | Web Development & Software Solutions",
+
   icons: {
     icon: "/icon.svg",
   },
@@ -135,26 +155,35 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google Tag Manager */}
         <Script
           id="google-tag-manager"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-PXLW3JRR');
-          `,
+              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-PXLW3JRR');
+            `,
           }}
         />
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased ${playfair.variable} ${poppins.variable} ${inter.variable} ${robotoMono.variable} ${monaSans.variable} ${montserrat.variable}`}
+        className={`
+          ${urbanist.variable}
+          ${geistSans.variable}
+          ${geistMono.variable}
+          ${playfair.variable}
+          ${poppins.variable}
+          ${inter.variable}
+          ${robotoMono.variable}
+          ${monaSans.variable}
+          ${montserrat.variable}
+          antialiased
+        `}
       >
-        {/* Google Tag Manager noscript */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-PXLW3JRR"

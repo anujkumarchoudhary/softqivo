@@ -3,7 +3,7 @@
 
 import React, { useEffect, useState } from "react";
 import MaxWidth from "./MaxWidth";
-import logo from "../../../public/softqivo.png";
+import logo from "../../../public/SoftQivo Technology Logo (7).png";
 import Image from "next/image";
 import { footerMenuData, menuData } from "@/src/data/menu";
 import { useRouter } from "next/navigation";
