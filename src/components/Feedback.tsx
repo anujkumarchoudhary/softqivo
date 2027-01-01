@@ -62,7 +62,7 @@ const Feedback = () => {
   };
 
   return (
-    <section ref={ref} className="bg-off-white py-12 lg:py-16">
+    <section ref={ref} className="bg-light py-12 lg:py-16">
       <MaxWidth>
         {/* HEADING */}
         <div
@@ -90,7 +90,7 @@ const Feedback = () => {
             <div
               key={index}
               style={{ transitionDelay: `${300 + index * 100}ms` }}
-              className={`flex min-w-0 flex-shrink-0 basis-full snap-start flex-col rounded-[20px] bg-white p-6 text-black transition-all duration-1000 md:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-22px)] lg:p-8 ${isVisible
+              className={`flex min-w-0 flex-shrink-0 basis-full snap-start flex-col rounded-[20px] bg-off-white p-6 text-black transition-all duration-1000 md:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-22px)] lg:p-8 ${isVisible
                 ? "translate-y-0 opacity-100"
                 : "translate-y-12 opacity-0"
                 }`}

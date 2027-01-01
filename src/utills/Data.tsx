@@ -152,7 +152,7 @@ export const staticData = {
           text: "Turning ideas into digital products",
           color: "#FFFFFF",
           style: "normal",
-          weight: "600",
+          weight: "500",
         },
       ],
       list: [

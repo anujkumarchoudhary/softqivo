@@ -56,25 +56,24 @@ const FAQ = () => {
   };
   console.log(activeIndex, "activeIndex113")
   return (
-    <section className="bg-off-white py-12 lg:py-16">
-      <MaxWidth className="grid grid-cols-1 lg:grid-cols-[35%_58%] justify-between">
+    <section className="bg-light py-12 w-full lg:w-[70%] mx-auto lg:py-16">
+      <MaxWidth className="space-y-8 lg:space-y-16">
         {/* Sticky Section Heading */}
-        <div className="relative">
-          <div className="lg:sticky lg:top-28">
-            <Heading
-              label="FAQ"
-              isAccentLine={true}
-              accentColor="#000000"
-              headingParts={[
-                { text: "Frequently Asked Questions" },
-              ]}
-              description="Everything you need to know about our services, development process, and working with SoftQivo."
-            />
-          </div>
+        <div className="mx-auto">
+          <Heading
+            // label="FAQ"
+            isCenter={true}
+            isAccentLine={true}
+            accentColor="#000000"
+            headingParts={[
+              { text: "Frequently Asked Questions", weight: 400 },
+            ]}
+            description="Everything you need to know about our services, development process, and working with SoftQivo."
+          />
         </div>
 
         {/* FAQ List */}
-        <div className="mx-auto mt-4 lg:mt-0 w-full">
+        <div className="">
           <div>
             {faqData.map((faq, index) => {
               const isOpen = activeIndex === index;
@@ -101,7 +100,7 @@ const FAQ = () => {
                       <span className={`${isOpen ? "text-[#FFFFFF]" : "text-black/80"}`}>Q{index+1}.</span>
                       <h3
                       className={`
-                text-lg font-semibold md:text-xl
+                text-lg font-normal md:text-xl
                 transition-colors duration-300
                 ${isOpen
                           ? "text-[#FFFFFF]"

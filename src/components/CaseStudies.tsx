@@ -195,7 +195,7 @@ export default function CaseStudies({ data }: any) {
 
             <Link
               href="/portfolio"
-              className="group ml-2 inline-flex items-center gap-3 rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:border-purple-500/50 hover:bg-white/[0.04]"
+              className="group ml-2 inline-flex items-center whitespace-nowrap gap-3 rounded-lg border border-white/15 px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:border-purple-500/50 hover:bg-white/[0.04]"
             >
               View All Projects
               <ArrowRight
@@ -221,7 +221,7 @@ export default function CaseStudies({ data }: any) {
               >
                 <article className="group relative overflow-hidden rounded-xl border border-white/[0.12] bg-[#121417] transition-all duration-500 hover:border-purple-500/30">
 
-                  <div className="grid min-h-[330px] grid-cols-1 md:grid-cols-[42%_58%]">
+                  <div className="grid min-h-[360px] grid-cols-1 md:grid-cols-[42%_58%]">
 
                     {/* Content */}
                     <div className="relative flex flex-col justify-between p-6 sm:p-7 lg:p-6 xl:p-7">
@@ -235,13 +235,13 @@ export default function CaseStudies({ data }: any) {
                           {project.title}
                         </h3>
 
-                        <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.08em] text-white/45">
+                        <p className="mb-5 !text-[11px] font-medium uppercase tracking-[0.08em] text-white/45">
                           {project.category}
                           <span className="mx-2 text-white/20">•</span>
                           {project.type}
                         </p>
 
-                        <p className="max-w-[260px] text-sm leading-6 text-white/45">
+                        <p className="max-w-[260px] !text-sm leading-6 text-white/45">
                           {project.description}
                         </p>
                       </div>
@@ -260,11 +260,11 @@ export default function CaseStudies({ data }: any) {
                     </div>
 
                     {/* Image */}
-                    <div className="relative min-h-[230px] overflow-hidden border-t border-white/[0.08] md:min-h-full md:border-l md:border-t-0">
+                    <div className="relative  overflow-hidden border-t border-white/[0.08] md:min-h-full md:border-l md:border-t-0">
 
                       <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent" />
 
-                      <div className="absolute inset-5 overflow-hidden rounded-lg border border-white/[0.08] bg-[#0d0d11] shadow-2xl transition-transform duration-700 group-hover:scale-[1.025]">
+                      <div className="relative aspect-16/11 inset-5 overflow-hidden rounded-lg border border-white/[0.08] bg-[#0d0d11] shadow-2xl transition-transform duration-700 group-hover:scale-[1.025]">
                         <Image
                           src={project.image}
                           alt={project.title}

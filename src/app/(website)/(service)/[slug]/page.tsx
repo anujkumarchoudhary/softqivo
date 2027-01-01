@@ -74,8 +74,9 @@ const page = () => {
         <WhySoftQivo />
         <OurProcess />
         <Feedback />
-        <FinalCTA />
         <FAQ />
+                <FinalCTA />
+
       </div>
     </>
   )

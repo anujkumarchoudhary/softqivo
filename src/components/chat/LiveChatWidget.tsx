@@ -516,11 +516,11 @@ const LiveChatWidget = () => {
               </div>
 
               <div className="min-w-0">
-                <h2 className="truncate text-lg font-semibold text-white sm:text-xl">
+                <p className="truncate !text-[20px] font-semibold text-white">
                   Contact us
-                </h2>
+                </p>
 
-                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-blue-100">
+                <p className="mt-0.5 flex items-center gap-1.5 !text-xs text-blue-100">
                   <span
                     className={`h-2 w-2 shrink-0 rounded-full ${isConnected ? "bg-green-400" : "bg-yellow-300"
                       }`}

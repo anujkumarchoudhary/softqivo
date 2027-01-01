@@ -49,12 +49,12 @@ const Footer = () => {
           }}
         />
       </div> */}
-      <MaxWidth >
-        <div className="grid grid-cols-1 gap-10 py-10 md:py-12 lg:grid-cols-[25%_65%] justify-between lg:gap-4 lg:py-20">
+      <MaxWidth className="pt-10 md:pt-12 lg:pt-20 pb-4 md:pb-6 lg:pb-8 space-y-6">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[25%_65%] justify-between lg:gap-4 ">
           {/* Brand */}
-          <div>
+          <div className="-mt-4">
             <Image
-              src="/softqivo.png"
+              src="/new_logo.png"
               width={245}
               height={50}
               alt="logo"
@@ -64,7 +64,7 @@ const Footer = () => {
               }}
             />
 
-            <p className="mt-5 text-[16px] leading-7 text-white/70">
+            <p className="mt-2 text-[16px] leading-7 text-white/70">
               We build scalable digital solutions, modern web applications, and
               custom software.
             </p>
@@ -77,7 +77,7 @@ const Footer = () => {
                 aria-label="FaLinkedinIn"
                 className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaLinkedinIn" size={25} className="text-white group-hover:text-dark" />
+                <Icon name="FaLinkedinIn" size={25} className="text-white group-hover:text-black" />
               </a></div>
 
               <div className="group"><a
@@ -87,7 +87,7 @@ const Footer = () => {
                 aria-label="FaInstagram"
                 className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaInstagram" size={25} className="text-white group-hover:text-dark" />
+                <Icon name="FaInstagram" size={25} className="text-white group-hover:text-black" />
               </a></div>
 
               <div className="group"><a
@@ -97,7 +97,7 @@ const Footer = () => {
                 aria-label="SoftQivo on X"
                 className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-white/15 transition group-hover:border-white hover:bg-white hover:text-black"
               >
-                <Icon name="FaTwitter" size={25} className="text-white group-hover:text-dark" />
+                <Icon name="FaTwitter" size={25} className="text-white group-hover:text-black" />
               </a>
               </div>
             </div>
@@ -170,7 +170,8 @@ const Footer = () => {
 
           </div>
         </div>
-        <div className="block lg:flex justify-between pb-8 lg:pb-10 space-y-5">
+        <div className="bg-white/5 w-full h-px" />
+        <div className="block lg:flex justify-between">
 
           {/* Phone */}
           <div className="flex gap-3">
@@ -230,11 +231,8 @@ const Footer = () => {
 
 
         </div>
-      </MaxWidth>
-
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10">
-        <MaxWidth className="flex flex-col items-center justify-between gap-3 py-5 text-sm text-white/50 md:flex-row">
+        <div className="bg-white/5 w-full h-px" />
+        <div className="flex flex-col items-center justify-between gap-3  text-sm text-white/50 md:flex-row">
           <p>© {new Date().getFullYear()} SoftQivo Technology. All rights reserved.</p>
 
           <div className="flex gap-5">
@@ -246,8 +244,15 @@ const Footer = () => {
               Terms & Conditions
             </a>
           </div>
+        </div>
+      </MaxWidth>
+
+      {/* Bottom Bar */}
+      {/* <div className="border-t border-white/10">
+        <MaxWidth className="flex flex-col items-center justify-between gap-3 py-5 text-sm text-white/50 md:flex-row">
+    
         </MaxWidth>
-      </div>
+      </div> */}
     </footer>
   );
 };
